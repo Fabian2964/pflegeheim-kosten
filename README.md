@@ -16,6 +16,10 @@ Alle Landeswerte sind am 22. Dezember 2026 mit der [Originaltabelle](https://www
 2. In `werte.json` die Vorjahreswerte aus der Pressemitteilung übernehmen, dazu Regelbedarf und Zuschläge prüfen, `pruefenBis` neu setzen.
 3. `stand` und `abgerufen` in `quellen.json` nachziehen, Erwartungswerte in `tests/` und `e2e/` anpassen, alle Prüfungen laufen lassen.
 
+### Nutzung der vdek-Zahlen
+
+Die Seite nennt einzelne Zahlen mit Quelle und übernimmt keine Grafik. Der [vdek](https://www.vdek.com/presse/daten.html#urheberrecht) erlaubt Redaktionen die kostenfreie Nutzung seiner Darstellungen, schließt aber entgeltliche Veröffentlichung durch kommerzielle Portale aus. Die Einstufung als frei gilt deshalb nur für die kostenlose Seite. Vor einem Einsatz im Bezahlangebot beim vdek nachfragen.
+
 ## Befehle
 
 | Befehl | Zweck |

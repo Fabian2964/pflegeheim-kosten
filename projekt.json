@@ -4,5 +4,8 @@
   "kernfrage": "Was zahle ich im Pflegeheim selbst, und wie lange reicht mein Erspartes?",
   "eingabe": "Bundesland, dazu Rente und Erspartes",
   "zusatznutzen": "Rechnet Monat für Monat über alle Heimjahre: steigende Zuschläge, Landeswerte, Rente und Erspartes bis zu dem Monat, in dem das Sozialamt einspringt. Mit zweitem Ergebnis bei weiter steigenden Preisen.",
-  "freigabe": null
+  "freigabe": {
+    "von": "Fabian",
+    "am": "2026-12-22"
+  }
 }
