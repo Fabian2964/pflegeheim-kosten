@@ -21,11 +21,12 @@ export function anstieg(werte, bund) {
 const KEIN_ANSTIEG = { pflege: 0, unterkunft: 0, investition: 0 };
 
 // Monat für Monat: erst zahlt die Rente, dann das Ersparte bis zum geschützten Rest, dann das Sozialamt.
+// amtHoechstens = höchster Betrag des Sozialamts in einem einzelnen Monat.
 // monate = volle Monate, die ohne Sozialamt bezahlt sind, oder null, wenn das Geld den ganzen Zeitraum reicht.
 // personen: 1 allein, 2 verheiratet. Dann sind beide Freibeträge geschützt.
 export function verlauf({ kosten, rente, erspartes, personen = 1, rate = KEIN_ANSTIEG, dauer = 120 }, werte) {
   if (!(rente >= 0) || !(erspartes >= 0) || !Object.keys(KEIN_ANSTIEG).every(k => kosten[k] >= 0)) return null;
-  let frei = Math.max(0, erspartes - personen * werte.schonvermoegen.wert), monate = null;
+  let frei = Math.max(0, erspartes - personen * werte.schonvermoegen.wert), monate = null, amtHoechstens = 0;
   const jahre = [];
   for (let monat = 1; monat <= dauer; monat++) {
     const jahr = Math.floor((monat - 1) / 12);
@@ -35,6 +36,7 @@ export function verlauf({ kosten, rente, erspartes, personen = 1, rate = KEIN_AN
     const ausErspartem = Math.min(frei, bedarf - ausRente);
     const amt = bedarf - ausRente - ausErspartem;
     frei -= ausErspartem;
+    amtHoechstens = Math.max(amtHoechstens, amt);
     if (amt > 0.005 && monate === null) monate = monat - 1;
     const summe = jahre[jahr] ??= { bedarf: 0, rente: 0, erspartes: 0, amt: 0 };
     summe.bedarf += bedarf / 12;
@@ -42,7 +44,7 @@ export function verlauf({ kosten, rente, erspartes, personen = 1, rate = KEIN_AN
     summe.erspartes += ausErspartem / 12;
     summe.amt += amt / 12;
   }
-  return { monate, jahre };
+  return { monate, jahre, amtHoechstens };
 }
 
 export function dauerText(monate) {

@@ -83,7 +83,7 @@ test("berücksichtigt Ehepartner und Kinder", async ({ page }) => {
   await expect(page.locator("#dauer")).toHaveText("1 Jahr und 3 Monate");
   await expect(page.locator("#kind-antwort")).toContainText("zahlt es nichts");
   await page.getByLabel("Ja", { exact: true }).check();
-  await expect(page.locator("#kind-antwort")).toContainText("1.285 €");
+  await expect(page.locator("#kind-antwort")).toContainText("1.703 €");
 });
 
 test("setzt Tausenderpunkte und nimmt Eurozeichen an", async ({ page }) => {
