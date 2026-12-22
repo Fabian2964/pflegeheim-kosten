@@ -6,25 +6,23 @@ import { anstieg, barbetrag, dauerText, eigenanteil, verlauf, zahl } from "../do
 const lies = datei => JSON.parse(readFileSync(new URL(`../docs/daten/${datei}`, import.meta.url), "utf8"));
 const { werte } = lies("werte.json"), laender = lies("laender.json"), quellen = lies("quellen.json");
 const land = id => laender.find(l => l.id === id);
-const je = (id, ...monate) => monate.map(m => Math.round(eigenanteil(land(id), m, werte)));
 
-// Vom vdek veröffentlichte Eigenanteile, Stand 1. Juli 2026.
-test("trifft die veröffentlichten Eigenanteile je Heimjahr", () => {
-  // https://www.vdek.com/LVen/BAW/Presse/Pressemitteilungen/2026/eigenbeteiligung-stationaer-pflege-investionskosten-ausbildungskosten.html
-  assert.deepEqual(je("bw", 12, 13, 25, 37), [3657, 3297, 2817, 2216]);
-  // https://www.vdek.com/LVen/BAY/Presse/Pressemitteilungen/2026/belastung-pflegebeduerftige-steigt-weiter-an.html
-  assert.deepEqual(je("by", 1, 24, 36, 120), [3270, 2943, 2506, 1959]);
-  // https://www.vdek.com/LVen/BERBRA/Presse/Pressemitteilungen/Brandenburg/2026/ (Eigenbeteiligung Brandenburg)
-  assert.deepEqual(je("bb", 1, 13, 25, 37), [3150, 2824, 2390, 1847]);
-  // https://www.vdek.com/LVen/HES/Presse/Pressemitteilungen/2026/EEE202607.html
-  assert.deepEqual(je("he", 1, 37), [3431, 2091]);
-});
-
-test("trifft den Eigenanteil im ersten Jahr für Bund und alle Länder", () => {
-  const erwartet = { de: 3364, bw: 3657, by: 3270, be: 3388, bb: 3150, hb: 3761, hh: 3481, he: 3431, mv: 3032, ni: 3008, nw: 3671, rp: 3289, sl: 3695, sn: 3152, st: 2891, sh: 3148, th: 3163 };
-  assert.equal(laender.length, 17);
-  // Die veröffentlichten Teilbeträge sind gerundet, deshalb höchstens ein Euro Abstand.
-  for (const [id, wert] of Object.entries(erwartet)) assert.ok(Math.abs(eigenanteil(land(id), 1, werte) - wert) <= 1, `${id}: ${eigenanteil(land(id), 1, werte)}`);
+// Vom vdek veröffentlichte Eigenbeteiligung mit Zuschüssen, Stand 1. Juli 2026, je Heimjahr:
+// https://www.vdek.com/content/dam/vdeksite/vdek/daten/f_pflegeversicherung/BUND_UND_ALLE_LAENDER_eigenanteile_vergleich_07_2026.jpg
+const VDEK = {
+  de: [3364, 3051, 2633, 2111], bw: [3657, 3297, 2817, 2216], by: [3270, 2943, 2506, 1959], be: [3388, 3026, 2544, 1942],
+  bb: [3150, 2824, 2390, 1847], hb: [3761, 3416, 2957, 2383], hh: [3481, 3157, 2726, 2186], he: [3431, 3096, 2650, 2091],
+  mv: [3032, 2721, 2307, 1790], ni: [3008, 2728, 2356, 1891], nw: [3671, 3373, 2977, 2481], rp: [3289, 3024, 2671, 2230],
+  sl: [3695, 3368, 2933, 2389], sn: [3152, 2831, 2404, 1870], st: [2891, 2592, 2194, 1695], sh: [3148, 2880, 2524, 2079], th: [3163, 2857, 2448, 1936],
+};
+test("trifft die veröffentlichten Eigenanteile in Bund und Ländern", () => {
+  assert.deepEqual(laender.map(l => l.id).sort(), Object.keys(VDEK).sort());
+  // Die Teilbeträge sind gerundet, deshalb ist ein Euro Abstand erlaubt.
+  for (const [id, erwartet] of Object.entries(VDEK)) erwartet.forEach((wert, i) => {
+    const wir = eigenanteil(land(id), i * 12 + 1, werte);
+    assert.ok(Math.abs(wir - wert) <= 1, `${id}, Jahr ${i + 1}: ${wir} statt ${wert}`);
+  });
+  assert.equal(eigenanteil(land("de"), 12, werte), eigenanteil(land("de"), 1, werte));
 });
 
 test("Unterkunft und Verpflegung passen zur Pflegestatistik", () => {

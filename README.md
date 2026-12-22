@@ -8,9 +8,7 @@ Quellen mit Lizenz, Stand und zulässigem Alter stehen in `docs/daten/quellen.js
 
 Hauptquelle sind die Eigenanteile des Verbands der Ersatzkassen (vdek) für 16 Länder und den Bund, je drei Teilbeträge in `docs/daten/laender.json`. Der Pflegeanteil steht dort vor Abzug des Zuschlags. Der vdek veröffentlicht die Tabelle nur als Bild, halbjährlich. Lücke: keine Werte je Kreis oder Heim.
 
-### Herkunft und Prüfung der Landeswerte
-
-Die Tabelle des vdek selbst war beim Bau nicht abrufbar. Die Teilbeträge stammen aus zwei Abschriften ([finanz.de](https://www.finanz.de/pflege/pflegeheim-kosten/), [pflegekosten-berechnen.de](https://www.pflegekosten-berechnen.de/pflegeheim)), die übereinstimmen. Mit Veröffentlichungen des vdek abgeglichen, teils nur der Gesamtbetrag, sind der Bund und alle Länder außer Berlin, Niedersachsen, Sachsen und Schleswig-Holstein. Diese vier sind vor einer Veröffentlichung noch am Original zu prüfen.
+Alle Landeswerte sind am 22. Dezember 2026 mit der [Originaltabelle](https://www.vdek.com/content/dam/vdeksite/vdek/daten/f_pflegeversicherung/BUND_UND_ALLE_LAENDER_eigenanteile_vergleich_07_2026.jpg) abgeglichen. Die Tests prüfen alle 68 veröffentlichten Eigenanteile.
 
 ### Aktualisieren (Januar und Juli)
 
