@@ -57,15 +57,21 @@ test("Randfälle", () => {
   assert.equal(barbetrag(werte).toFixed(2), "152.01");
 });
 
+test("bei Verheirateten bleibt der doppelte Betrag geschützt", () => {
+  const fall = { kosten: land("de"), rente: 1500 };
+  assert.deepEqual(verlauf({ ...fall, erspartes: 60000, personen: 2 }, werte), verlauf({ ...fall, erspartes: 50000 }, werte));
+  assert.equal(verlauf({ ...fall, erspartes: 20000, personen: 2 }, werte).monate, 0);
+});
+
 test("steigende Preise verkürzen die Dauer", () => {
   const fall = { kosten: land("de"), rente: 1500, erspartes: 80000 }, rate = anstieg(werte, land("de"));
   assert.equal(rate.pflege.toFixed(3), "0.121");
   assert.ok(verlauf({ ...fall, rate }, werte).monate < verlauf(fall, werte).monate);
 });
 
-// vdek liefert laender.json, § 18 und die Reform belegen Aussagen im Text.
+// vdek liefert laender.json, die übrigen belegen Aussagen im Text.
 test("jede Quelle wird genutzt", () => {
-  const genutzt = new Set(["vdek", "sgb12-18", "reform", ...Object.values(werte).flatMap(w => w.quellen)]);
+  const genutzt = new Set(["vdek", "sgb12-18", "sgb12-19", "sgb12-90", "sgb12-92", "reform", ...Object.values(werte).flatMap(w => w.quellen)]);
   assert.deepEqual(quellen.map(q => q.id).filter(id => !genutzt.has(id)), []);
 });
 
@@ -80,6 +86,7 @@ test("liest deutsche Zahlen", () => {
   assert.equal(zahl("12,5"), 12.5);
   assert.equal(zahl("200 000"), 200000);
   assert.equal(zahl("1.000"), 1000);
+  assert.equal(zahl("1500 €"), 1500);
   assert.ok(Number.isNaN(zahl("abc")));
   assert.ok(Number.isNaN(zahl("")));
 });

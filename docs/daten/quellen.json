@@ -120,6 +120,51 @@
   "hoechstalterMonate": 12
  },
  {
+  "id": "sgb12-19",
+  "name": "§ 19 SGB XII: Einkommen und Vermögen von Ehepartnern",
+  "url": "https://www.gesetze-im-internet.de/sgb_12/__19.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Amtliches Werk, § 5 UrhG",
+   "url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "sgb12-92",
+  "name": "§ 92 SGB XII: was dem Partner zu Hause bleibt",
+  "url": "https://www.gesetze-im-internet.de/sgb_12/__92.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Amtliches Werk, § 5 UrhG",
+   "url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "sgb12-90",
+  "name": "§ 90 SGB XII: geschütztes Wohneigentum",
+  "url": "https://www.gesetze-im-internet.de/sgb_12/__90.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Amtliches Werk, § 5 UrhG",
+   "url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 12
+ },
+ {
   "id": "sgb12-18",
   "name": "§ 18 SGB XII: ab wann Sozialhilfe gezahlt wird",
   "url": "https://www.gesetze-im-internet.de/sgb_12/__18.html",

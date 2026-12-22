@@ -19,12 +19,17 @@
 <div class="spalten">
 <form id="form" autocomplete="off" novalidate>
   <h2>Ihre Angaben</h2>
+  <fieldset class="segment">
+    <legend class="verborgen">Familienstand</legend>
+    <label><input type="radio" name="stand" value="1" checked><span>Alleinstehend</span></label>
+    <label><input type="radio" name="stand" value="2"><span>Verheiratet</span></label>
+  </fieldset>
   <div class="gruppe">
     <label>Bundesland <span><select id="land"></select></span></label>
     <label>Rente im Monat, netto <span><input id="rente" inputmode="decimal" value="1.500"> €</span></label>
-    <label>Erspartes <span><input id="erspartes" inputmode="decimal" value="50.000"> €</span></label>
+    <label><b id="erspartes-name">Erspartes</b> <span><input id="erspartes" inputmode="decimal" value="50.000"> €</span></label>
   </div>
-  <p class="hinweis">Rente und Erspartes sind Beispielwerte. Gerechnet wird für eine alleinstehende Person mit Pflegegrad 2 bis 5. Die Höhe des Pflegegrads ändert den Eigenanteil nicht.</p>
+  <p class="hinweis">Beispielwerte, bitte anpassen. Gilt für Pflegegrad 2 bis 5, die Höhe spielt keine Rolle.</p>
   <details id="angebot">
     <summary>Ich kenne die Preise eines Heims</summary>
     <div class="gruppe">
@@ -41,11 +46,13 @@
     <p class="gross" id="wert">–</p>
     <p class="hinweis" id="erklaerung"></p>
   </div>
+  <p class="karte warnung" id="fehler" role="alert" hidden></p>
   <div class="karte haupt" id="reicht" aria-live="polite">
     <p>Ihr Erspartes reicht</p>
     <p class="mittel" id="dauer"></p>
     <p class="hinweis" id="danach"></p>
     <p class="hinweis" id="teurer"></p>
+    <p class="hinweis" id="partner-hinweis" hidden>Annahme: Ihr Partner zu Hause lebt vom eigenen Einkommen. Braucht er einen Teil der Rente oder des Ersparten, reicht es kürzer.</p>
   </div>
 </section>
 </div>
@@ -54,20 +61,39 @@
   <div class="karte">
     <ul class="legende" aria-hidden="true"><li class="rente">Rente</li><li class="erspartes">Erspartes</li><li class="amt">Sozialamt</li></ul>
     <div id="balken" aria-hidden="true"></div>
+    <details>
+    <summary>Beträge als Tabelle</summary>
     <table>
       <caption>Durchschnitt im Monat, in Euro</caption>
       <thead><tr><th scope="col">Heimjahr</th><th scope="col">Rente</th><th scope="col">Erspartes</th><th scope="col">Sozialamt</th></tr></thead>
       <tbody id="tabelle"></tbody>
     </table>
+    </details>
     <p class="hinweis" id="verlauf-hinweis"></p>
   </div>
 </section>
 <section aria-labelledby="amt-titel">
-  <h2 id="amt-titel">Wenn das Geld nicht reicht</h2>
+  <h2 id="amt-titel">Müssen Angehörige zahlen?</h2>
   <div class="gruppe texte">
-    <p><strong>Früh beantragen.</strong> Hilfe zur Pflege gibt es in der Regel erst ab dem Zeitpunkt, zu dem das Sozialamt vom Bedarf weiß.</p>
-    <p><strong>Kinder zahlen selten.</strong> Das Sozialamt fordert erst Geld, wenn ein Kind mehr als <span id="kinder"></span> Jahreseinkommen hat.</p>
-    <p><strong>Ein Rest bleibt.</strong> <span id="schon"></span> sind für Alleinstehende geschützt.</p>
+    <div>
+      <h3>Kinder: nur selten</h3>
+      <fieldset class="frage">
+        <legend>Hat ein Kind mehr als <span id="kinder"></span> Jahreseinkommen?</legend>
+        <div class="segment">
+          <label><input type="radio" name="kind" value="nein" checked><span>Nein</span></label>
+          <label><input type="radio" name="kind" value="ja"><span>Ja</span></label>
+        </div>
+      </fieldset>
+      <p id="kind-antwort" aria-live="polite"></p>
+    </div>
+    <div>
+      <h3>Ehepartner: häufig</h3>
+      <p>Das Sozialamt rechnet Einkommen und Vermögen beider Partner zusammen. Wie viel dem Partner zu Hause bleibt, entscheidet es im Einzelfall, auch nach der bisherigen Lebenssituation. Vom Ersparten sind <span id="paar"></span> geschützt, dazu meist ein angemessenes Haus, in dem der Partner wohnt.</p>
+    </div>
+    <div>
+      <h3>Hilfe früh beantragen</h3>
+      <p>Das Sozialamt zahlt in der Regel erst ab dem Zeitpunkt, zu dem es vom Bedarf weiß.</p>
+    </div>
   </div>
 </section>
 <details class="methodik">
@@ -76,7 +102,7 @@
   <p>Für jeden Monat rechnen wir den Eigenanteil und <span id="barbetrag"></span> für persönliche Ausgaben zusammen. So viel lässt auch das Sozialamt mindestens. Zuerst zahlt die Rente, dann das Ersparte bis zum geschützten Rest, dann das Sozialamt.</p>
   <p id="methodik-anstieg"></p>
   <p>Die Landeswerte sind Durchschnitte. Einzelne Heime liegen deutlich darüber oder darunter. Zusatzkosten für Einzelzimmer oder Komfort fehlen.</p>
-  <p>Nicht berücksichtigt sind Ehepartner, Wohneigentum und andere Vermögenswerte, Schenkungen, Zinsen, Steuern, private Pflegeversicherungen, Beihilfe und Pflegewohngeld, das es in einzelnen Ländern gibt. Das Sozialamt prüft jeden Fall und übernimmt nicht jeden Heimpreis. Die Seite ersetzt keine Beratung.</p>
+  <p>Bei Verheirateten ändert der Rechner nur den geschützten Betrag. Das Einkommen des Partners rechnet er nicht ein, weil es dafür keine feste Formel gibt. Nicht berücksichtigt sind außerdem Wohneigentum und andere Vermögenswerte, Schenkungen, Zinsen, Steuern, private Pflegeversicherungen, Beihilfe und Pflegewohngeld, das es in einzelnen Ländern gibt. Das Sozialamt prüft jeden Fall und übernimmt nicht jeden Heimpreis. Die Seite ersetzt keine Beratung.</p>
   <p>Für 2027 rechnen wir mit den heutigen Zuschlägen. Bundestag und Bundesrat haben im Dezember 2026 eine Pflegereform beschlossen, die diese Stufen nicht ändert.</p>
   <ul id="quellen"></ul>
 </details>

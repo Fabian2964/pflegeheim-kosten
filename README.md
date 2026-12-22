@@ -33,12 +33,12 @@ Die Seite nennt einzelne Zahlen mit Quelle und übernimmt keine Grafik. Der [vde
 
 ## Grenzen
 
-Durchschnitte je Land, einzelne Heime weichen ab. Nicht enthalten: Ehepartner, Wohneigentum, Schenkungen, Zinsen, Steuern, private Versicherungen, Beihilfe, Pflegewohngeld, Rentenerhöhungen.
+Durchschnitte je Land, einzelne Heime weichen ab. Bei Verheirateten ändert sich nur der geschützte Betrag, das Einkommen des Partners fehlt, weil das Sozialamt im Einzelfall entscheidet. Nicht enthalten: Wohneigentum, Schenkungen, Zinsen, Steuern, private Versicherungen, Beihilfe, Pflegewohngeld, Rentenerhöhungen.
 
 ## Später
 
 - Werte je Kreis und Heim, sobald eine Nutzung vereinbart ist
-- Ehepaare und Wohneigentum
+- Wohneigentum
 - Heime in der Nähe mit Prüfergebnissen, Checkliste für Angehörige
 
 ## Veröffentlichen
