@@ -193,5 +193,65 @@
   "abgerufen": "2026-12-22",
   "rhythmus": "einmalig",
   "hoechstalterMonate": 12
+ },
+ {
+  "id": "rentenbericht",
+  "name": "Bundesregierung: Rentenversicherungsbericht 2026",
+  "url": "https://www.bundesregierung.de/breg-de/aktuelles/rentenversicherungsbericht-2026-2461526",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Einzelne Angabe mit Quellenangabe",
+   "url": "https://www.gesetze-im-internet.de/urhg/__51.html",
+   "status": "frei"
+  },
+  "stand": "2026-11",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "jährlich im November",
+  "hoechstalterMonate": 15
+ },
+ {
+  "id": "wohngeld",
+  "name": "Bundesgesundheitsministerium: Wohngeld im Pflegeheim",
+  "url": "https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/leistungen-der-pflegeversicherung/leistungen-im-ueberblick/wohngeld-fuer-bewohnerinnen-und-bewohner-von-pflegeheimen",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Einzelne Angabe mit Quellenangabe",
+   "url": "https://www.gesetze-im-internet.de/urhg/__51.html",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 24
+ },
+ {
+  "id": "pflegewohngeld-nw",
+  "name": "Verbraucherzentrale NRW: Pflegewohngeld",
+  "url": "https://www.verbraucherzentrale.nrw/wissen/gesundheit-pflege/pflege-im-heim/pflegewohngeld-in-nrw-finanzielle-hilfe-in-stationaeren-einrichtungen-86793",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Einzelne Angabe mit Quellenangabe",
+   "url": "https://www.gesetze-im-internet.de/urhg/__51.html",
+   "status": "frei"
+  },
+  "stand": "2025-09-24",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 24
+ },
+ {
+  "id": "pflegewohngeld-sh",
+  "name": "Förderwege: Pflegewohngeld in Schleswig-Holstein",
+  "url": "https://foerderwege.de/foerderungen/pflegewohngeld-sh",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Einzelne Angabe mit Quellenangabe",
+   "url": "https://www.gesetze-im-internet.de/urhg/__51.html",
+   "status": "frei"
+  },
+  "stand": "2026-11-16",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 24
  }
 ]

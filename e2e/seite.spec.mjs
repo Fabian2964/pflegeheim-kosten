@@ -49,7 +49,7 @@ test("führt vom Bundesland bis zum Sozialamt", async ({ page }) => {
   await expect(page.locator("#erklaerung")).toContainText("2.216 €");
   await page.getByLabel("Rente im Monat").fill("1.700");
   await page.getByLabel("Erspartes", { exact: false }).first().fill("60.000");
-  await expect(page.locator("#dauer")).toHaveText("2 Jahre und 2 Monate");
+  await expect(page.locator("#dauer")).toHaveText("2 Jahre bis 2 Jahre und 2 Monate");
   await expect(page.locator("#tabelle tr")).toHaveCount(5);
 });
 
@@ -76,7 +76,7 @@ test("erklärt Sonderfälle", async ({ page }) => {
 
 test("berücksichtigt Ehepartner und Kinder", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#dauer")).toHaveText("1 Jahr und 9 Monate");
+  await expect(page.locator("#dauer")).toHaveText("1 Jahr und 8 Monate bis 1 Jahr und 9 Monate");
   await page.getByLabel("Verheiratet").check();
   await expect(page.getByLabel("Gemeinsames Erspartes")).toBeVisible();
   await expect(page.locator("#danach")).toContainText("20.000 € bleiben Ihnen beiden");
@@ -84,6 +84,43 @@ test("berücksichtigt Ehepartner und Kinder", async ({ page }) => {
   await expect(page.locator("#kind-antwort")).toContainText("zahlt es nichts");
   await page.getByLabel("Ja", { exact: true }).check();
   await expect(page.locator("#kind-antwort")).toContainText("1.703 €");
+});
+
+test("zeigt eine Spanne und folgt der Rentenerhöhung", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#rente").fill("2.200");
+  await expect(page.locator("#dauer")).toHaveText("2 Jahre und 11 Monate bis 9 Jahre und 9 Monate");
+  await page.getByText("Schon im Heim? Andere Rentenerhöhung?").click();
+  await expect(page.getByLabel("Rentenerhöhung im Jahr")).toHaveValue("2,8");
+  await page.getByLabel("Rentenerhöhung im Jahr").fill("0");
+  await expect(page.locator("#dauer")).toHaveText("2 Jahre und 9 Monate bis 9 Jahre und 9 Monate");
+});
+
+test("berücksichtigt die bisherige Heimzeit", async ({ page }) => {
+  await page.goto("/");
+  await page.getByText("Schon im Heim? Andere Rentenerhöhung?").click();
+  await page.getByLabel("Bisher im Heim, Monate").fill("36");
+  await expect(page.locator("#wert-titel")).toHaveText("Eigenanteil heute");
+  await expect(page.locator("#wert")).toHaveText("2.111 €");
+  await expect(page.locator("#dauer")).toHaveText("3 Jahre und 8 Monate bis 4 Jahre und 4 Monate");
+  await expect(page.locator("#verlauf-titel")).toHaveText("Wer zahlt in den nächsten Jahren?");
+  await page.getByLabel("Bisher im Heim, Monate").fill("1,5");
+  await expect(page.locator("#wert")).toHaveText("–");
+  await expect(page.locator("#fehler")).toBeVisible();
+});
+
+test("nennt Pflegewohngeld nur, wo es das gibt", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#pflegewohngeld")).toBeHidden();
+  await page.getByLabel("Bundesland").selectOption({ label: "Nordrhein-Westfalen" });
+  await expect(page.locator("#pflegewohngeld")).toContainText("Pflegewohngeld in Nordrhein-Westfalen");
+});
+
+test("gibt bei ungültiger Eingabe keine Entwarnung für Kinder", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Ja", { exact: true }).check();
+  await page.locator("#rente").fill("1.500,-");
+  await expect(page.locator("#kind-antwort")).toHaveText("Bitte prüfen Sie zuerst Ihre Angaben oben.");
 });
 
 test("setzt Tausenderpunkte und nimmt Eurozeichen an", async ({ page }) => {

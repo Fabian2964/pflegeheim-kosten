@@ -76,6 +76,13 @@
    "quellen": [
     "destatis"
    ]
+  },
+  "rentenplus": {
+   "wert": 0.028,
+   "einheit": "Anteil je Jahr, durchschnittliche Rentenerhöhung bis 2040, Modellrechnung",
+   "quellen": [
+    "rentenbericht"
+   ]
   }
  }
 }

@@ -24,15 +24,18 @@ const KEIN_ANSTIEG = { pflege: 0, unterkunft: 0, investition: 0 };
 // amtHoechstens = höchster Betrag des Sozialamts in einem einzelnen Monat.
 // monate = volle Monate, die ohne Sozialamt bezahlt sind, oder null, wenn das Geld den ganzen Zeitraum reicht.
 // personen: 1 allein, 2 verheiratet. Dann sind beide Freibeträge geschützt.
-export function verlauf({ kosten, rente, erspartes, personen = 1, rate = KEIN_ANSTIEG, dauer = 120 }, werte) {
+// heimmonate: so viele Monate sind schon im Heim verbracht. Sie zählen für den Zuschlag, die Jahre zählen ab heute.
+// rentenplus: jährliche Rentenerhöhung als Anteil, wirkt wie die Preise nach je zwölf Monaten.
+export function verlauf({ kosten, rente, erspartes, personen = 1, rate = KEIN_ANSTIEG, rentenplus = 0, heimmonate = 0, dauer = 120 }, werte) {
+  if (!Number.isInteger(heimmonate) || heimmonate < 0 || !(rentenplus >= 0)) return null;
   if (!(rente >= 0) || !(erspartes >= 0) || !Object.keys(KEIN_ANSTIEG).every(k => kosten[k] >= 0)) return null;
   let frei = Math.max(0, erspartes - personen * werte.schonvermoegen.wert), monate = null, amtHoechstens = 0;
   const jahre = [];
   for (let monat = 1; monat <= dauer; monat++) {
     const jahr = Math.floor((monat - 1) / 12);
     const heute = Object.fromEntries(Object.keys(KEIN_ANSTIEG).map(k => [k, kosten[k] * (1 + rate[k]) ** jahr]));
-    const bedarf = eigenanteil(heute, monat, werte) + barbetrag(werte);
-    const ausRente = Math.min(rente, bedarf);
+    const bedarf = eigenanteil(heute, heimmonate + monat, werte) + barbetrag(werte);
+    const ausRente = Math.min(rente * (1 + rentenplus) ** jahr, bedarf);
     const ausErspartem = Math.min(frei, bedarf - ausRente);
     const amt = bedarf - ausRente - ausErspartem;
     frei -= ausErspartem;

@@ -30,6 +30,14 @@
     <label><b id="erspartes-name">Erspartes</b> <span><input id="erspartes" inputmode="decimal" value="50.000"> €</span></label>
   </div>
   <p class="hinweis">Beispielwerte, bitte anpassen. Gilt für Pflegegrad 2 bis 5, die Höhe spielt keine Rolle.</p>
+  <details id="genauer">
+    <summary>Schon im Heim? Andere Rentenerhöhung?</summary>
+    <div class="gruppe">
+      <label>Bisher im Heim, Monate <input id="heimmonate" inputmode="numeric" value="0"></label>
+      <label>Rentenerhöhung im Jahr <span><input id="rentenplus" inputmode="decimal"> %</span></label>
+    </div>
+    <p>Die bisherige Heimzeit erhöht den Zuschlag der Pflegekasse. Angefangene Monate zählen mit.</p>
+  </details>
   <details id="angebot">
     <summary>Ich kenne die Preise eines Heims</summary>
     <div class="gruppe">
@@ -42,7 +50,7 @@
 </form>
 <section aria-label="Ergebnis">
   <div class="karte haupt" aria-live="polite">
-    <p>Eigenanteil im ersten Jahr</p>
+    <p id="wert-titel">Eigenanteil im ersten Jahr</p>
     <p class="gross" id="wert">–</p>
     <p class="hinweis" id="erklaerung"></p>
   </div>
@@ -50,14 +58,14 @@
   <div class="karte haupt" id="reicht" aria-live="polite">
     <p>Ihr Erspartes reicht</p>
     <p class="mittel" id="dauer"></p>
-    <p class="hinweis" id="danach"></p>
     <p class="hinweis" id="teurer"></p>
+    <p class="hinweis" id="danach"></p>
     <p class="hinweis" id="partner-hinweis" hidden>Annahme: Ihr Partner zu Hause lebt vom eigenen Einkommen. Braucht er einen Teil der Rente oder des Ersparten, reicht es kürzer.</p>
   </div>
 </section>
 </div>
 <section id="verlauf" aria-labelledby="verlauf-titel">
-  <h2 id="verlauf-titel">Wer zahlt in welchem Heimjahr?</h2>
+  <h2 id="verlauf-titel"></h2>
   <div class="karte">
     <ul class="legende" aria-hidden="true"><li class="rente">Rente</li><li class="erspartes">Erspartes</li><li class="amt">Sozialamt</li></ul>
     <div id="balken" aria-hidden="true"></div>
@@ -65,11 +73,24 @@
     <summary>Beträge als Tabelle</summary>
     <table>
       <caption>Durchschnitt im Monat, in Euro</caption>
-      <thead><tr><th scope="col">Heimjahr</th><th scope="col">Rente</th><th scope="col">Erspartes</th><th scope="col">Sozialamt</th></tr></thead>
+      <thead><tr><th scope="col">Jahr</th><th scope="col">Rente</th><th scope="col">Erspartes</th><th scope="col">Sozialamt</th></tr></thead>
       <tbody id="tabelle"></tbody>
     </table>
     </details>
     <p class="hinweis" id="verlauf-hinweis"></p>
+  </div>
+</section>
+<section aria-labelledby="zuschuss-titel">
+  <h2 id="zuschuss-titel">Welche Zuschüsse gibt es?</h2>
+  <div class="gruppe texte">
+    <div>
+      <h3>Wohngeld</h3>
+      <p>Auch wer dauerhaft im Heim lebt, kann Wohngeld bekommen, wenn Rente und Vermögen dafür niedrig genug sind. Den Antrag nimmt die <a href="https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/leistungen-der-pflegeversicherung/leistungen-im-ueberblick/wohngeld-fuer-bewohnerinnen-und-bewohner-von-pflegeheimen" rel="noopener">Wohngeldbehörde</a> an. Im Ergebnis oben ist es nicht enthalten.</p>
+    </div>
+    <div id="pflegewohngeld" hidden>
+      <h3>Pflegewohngeld in <span id="pflegewohngeld-land"></span></h3>
+      <p>Das Land kann die Investitionskosten ganz oder teilweise übernehmen, wenn Einkommen und Vermögen nicht reichen. Fragen Sie im Heim oder beim Sozialamt danach. Im Ergebnis oben ist es nicht enthalten.</p>
+    </div>
   </div>
 </section>
 <section aria-labelledby="amt-titel">
@@ -102,8 +123,8 @@
   <p>Für jeden Monat rechnen wir den Eigenanteil und <span id="barbetrag"></span> für persönliche Ausgaben zusammen. So viel lässt auch das Sozialamt mindestens. Zuerst zahlt die Rente, dann das Ersparte bis zum geschützten Rest, dann das Sozialamt.</p>
   <p id="methodik-anstieg"></p>
   <p>Die Landeswerte sind Durchschnitte. Einzelne Heime liegen deutlich darüber oder darunter. Zusatzkosten für Einzelzimmer oder Komfort fehlen.</p>
-  <p>Bei Verheirateten ändert der Rechner nur den geschützten Betrag. Das Einkommen des Partners rechnet er nicht ein, weil es dafür keine feste Formel gibt. Nicht berücksichtigt sind außerdem Wohneigentum und andere Vermögenswerte, Schenkungen, Zinsen, Steuern, private Pflegeversicherungen, Beihilfe und Pflegewohngeld, das es in einzelnen Ländern gibt. Das Sozialamt prüft jeden Fall und übernimmt nicht jeden Heimpreis. Die Seite ersetzt keine Beratung.</p>
-  <p>Für 2027 rechnen wir mit den heutigen Zuschlägen. Bundestag und Bundesrat haben im Dezember 2026 eine Pflegereform beschlossen, die diese Stufen nicht ändert.</p>
+  <p>Bei Verheirateten ändert der Rechner nur den geschützten Betrag. Das Einkommen des Partners rechnet er nicht ein, weil es dafür keine feste Formel gibt. Nicht berücksichtigt sind außerdem Wohneigentum und andere Vermögenswerte, Schenkungen, Zinsen, Steuern, private Pflegeversicherungen, Beihilfe, Wohngeld und Pflegewohngeld. Das Sozialamt prüft jeden Fall und übernimmt nicht jeden Heimpreis. Die Seite ersetzt keine Beratung.</p>
+  <p>Für 2027 rechnen wir mit den heutigen Zuschlägen. Der Bundestag hat im Dezember 2026 eine Pflegereform beschlossen, der Bundesrat hat sie gebilligt. Sie ändert diese Stufen nicht.</p>
   <ul id="quellen"></ul>
 </details>
 </main>
