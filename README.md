@@ -13,7 +13,7 @@ Alle Landeswerte sind am 22. Dezember 2026 mit der [Originaltabelle](https://www
 ### Aktualisieren (Januar und Juli)
 
 1. Neue Ländergrafik auf der [Datenseite des vdek](https://www.vdek.com/presse/daten/f_pflegeversicherung.html) öffnen und `laender.json` anpassen.
-2. In `werte.json` die Vorjahreswerte aus der Pressemitteilung übernehmen, dazu Regelbedarf und Zuschläge prüfen, `pruefenBis` neu setzen.
+2. In `werte.json` die Vorjahreswerte aus der Pressemitteilung übernehmen, dazu Regelbedarf, Zuschläge und Rentenerhöhung (`rentenplus`) prüfen, `pruefenBis` neu setzen.
 3. `stand` und `abgerufen` in `quellen.json` nachziehen, Erwartungswerte in `tests/` und `e2e/` anpassen, alle Prüfungen laufen lassen.
 
 ### Nutzung der vdek-Zahlen
@@ -33,7 +33,7 @@ Die Seite nennt einzelne Zahlen mit Quelle und übernimmt keine Grafik. Der [vde
 
 ## Grenzen
 
-Durchschnitte je Land, einzelne Heime weichen ab. Bei Verheirateten ändert sich nur der geschützte Betrag, das Einkommen des Partners fehlt, weil das Sozialamt im Einzelfall entscheidet. Nicht enthalten: Wohneigentum, Schenkungen, Zinsen, Steuern, private Versicherungen, Beihilfe, Pflegewohngeld, Rentenerhöhungen.
+Durchschnitte je Land, einzelne Heime weichen ab. Bei Verheirateten ändert sich nur der geschützte Betrag, das Einkommen des Partners fehlt, weil das Sozialamt im Einzelfall entscheidet. Nicht enthalten: Wohneigentum, Schenkungen, Zinsen, Steuern, private Versicherungen, Beihilfe, Wohngeld und Pflegewohngeld (die Seite weist nur darauf hin). Das kürzere Ende der Spanne rechnet mit steigenden Preisen und einer einstellbaren Rentenerhöhung.
 
 ## Später
 

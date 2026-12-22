@@ -75,9 +75,28 @@ test("steigende Preise verkürzen die Dauer", () => {
   assert.ok(verlauf({ ...fall, rate }, werte).monate < verlauf(fall, werte).monate);
 });
 
+test("bisherige Heimzeit erhöht den Zuschlag", () => {
+  const kosten = land("de"), basis = { kosten, rente: 0, erspartes: 0 };
+  const bedarf = heimmonate => verlauf({ ...basis, heimmonate }, werte).jahre[0].bedarf - barbetrag(werte);
+  // Nach 12 Monaten gelten 30, nach 36 Monaten 75 Prozent, nach 6 Monaten je zur Hälfte 15 und 30.
+  assert.ok(Math.abs(bedarf(12) - VDEK.de[1]) <= 1);
+  assert.ok(Math.abs(bedarf(36) - VDEK.de[3]) <= 1);
+  assert.ok(Math.abs(bedarf(6) - (VDEK.de[0] + VDEK.de[1]) / 2) <= 1);
+  assert.equal(verlauf({ ...basis, heimmonate: 1.5 }, werte), null);
+  assert.equal(verlauf({ ...basis, heimmonate: NaN }, werte), null);
+});
+
+test("die Rente steigt nach je zwölf Monaten", () => {
+  const fall = { kosten: land("de"), rente: 1000, erspartes: 0, rentenplus: 0.1 }, v = verlauf(fall, werte);
+  assert.deepEqual(v.jahre.slice(0, 3).map(j => Math.round(j.rente)), [1000, 1100, 1210]);
+  assert.equal(verlauf({ ...fall, rentenplus: NaN }, werte), null);
+  const rate = anstieg(werte, land("de")), lang = { kosten: land("de"), rente: 2200, erspartes: 50000, rate };
+  assert.ok(verlauf({ ...lang, rentenplus: werte.rentenplus.wert }, werte).monate > verlauf(lang, werte).monate);
+});
+
 // vdek liefert laender.json, die übrigen belegen Aussagen im Text.
 test("jede Quelle wird genutzt", () => {
-  const genutzt = new Set(["vdek", "sgb12-18", "sgb12-19", "sgb12-90", "sgb12-92", "reform", ...Object.values(werte).flatMap(w => w.quellen)]);
+  const genutzt = new Set(["vdek", "sgb12-18", "sgb12-19", "sgb12-90", "sgb12-92", "reform", "wohngeld", "pflegewohngeld-nw", "pflegewohngeld-sh", ...Object.values(werte).flatMap(w => w.quellen)]);
   assert.deepEqual(quellen.map(q => q.id).filter(id => !genutzt.has(id)), []);
 });
 
