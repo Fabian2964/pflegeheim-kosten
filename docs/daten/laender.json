@@ -1,0 +1,121 @@
+[
+ {
+  "id": "de",
+  "name": "Deutschland, Durchschnitt",
+  "pflege": 2088,
+  "unterkunft": 1068,
+  "investition": 521
+ },
+ {
+  "id": "bw",
+  "name": "Baden-Württemberg",
+  "pflege": 2401,
+  "unterkunft": 1153,
+  "investition": 463
+ },
+ {
+  "id": "by",
+  "name": "Bayern",
+  "pflege": 2185,
+  "unterkunft": 979,
+  "investition": 434
+ },
+ {
+  "id": "be",
+  "name": "Berlin",
+  "pflege": 2410,
+  "unterkunft": 870,
+  "investition": 469
+ },
+ {
+  "id": "bb",
+  "name": "Brandenburg",
+  "pflege": 2172,
+  "unterkunft": 972,
+  "investition": 332
+ },
+ {
+  "id": "hb",
+  "name": "Bremen",
+  "pflege": 2296,
+  "unterkunft": 1179,
+  "investition": 630
+ },
+ {
+  "id": "hh",
+  "name": "Hamburg",
+  "pflege": 2159,
+  "unterkunft": 1074,
+  "investition": 572
+ },
+ {
+  "id": "he",
+  "name": "Hessen",
+  "pflege": 2233,
+  "unterkunft": 1005,
+  "investition": 528
+ },
+ {
+  "id": "mv",
+  "name": "Mecklenburg-Vorpommern",
+  "pflege": 2070,
+  "unterkunft": 901,
+  "investition": 371
+ },
+ {
+  "id": "ni",
+  "name": "Niedersachsen",
+  "pflege": 1862,
+  "unterkunft": 857,
+  "investition": 568
+ },
+ {
+  "id": "nw",
+  "name": "Nordrhein-Westfalen",
+  "pflege": 1983,
+  "unterkunft": 1331,
+  "investition": 654
+ },
+ {
+  "id": "rp",
+  "name": "Rheinland-Pfalz",
+  "pflege": 1766,
+  "unterkunft": 1280,
+  "investition": 508
+ },
+ {
+  "id": "sl",
+  "name": "Saarland",
+  "pflege": 2176,
+  "unterkunft": 1271,
+  "investition": 574
+ },
+ {
+  "id": "sn",
+  "name": "Sachsen",
+  "pflege": 2136,
+  "unterkunft": 881,
+  "investition": 455
+ },
+ {
+  "id": "st",
+  "name": "Sachsen-Anhalt",
+  "pflege": 1993,
+  "unterkunft": 852,
+  "investition": 345
+ },
+ {
+  "id": "sh",
+  "name": "Schleswig-Holstein",
+  "pflege": 1782,
+  "unterkunft": 1060,
+  "investition": 573
+ },
+ {
+  "id": "th",
+  "name": "Thüringen",
+  "pflege": 2045,
+  "unterkunft": 971,
+  "investition": 454
+ }
+]

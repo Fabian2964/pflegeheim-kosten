@@ -1,0 +1,58 @@
+// Rechenkern ohne Bezug zur Oberfläche. Alle Beträge in Euro im Monat.
+export const barbetrag = werte => werte.regelbedarf.wert * werte.barbetragAnteil.wert;
+
+// Heimjahr 1 bis 4, das vierte gilt für alle weiteren.
+const zuschlag = (monat, werte) => werte.zuschlaege.wert[Math.min(Math.ceil(monat / 12), 4) - 1];
+
+// kosten: { pflege (vor Zuschlag), unterkunft, investition }
+export function eigenanteil(kosten, monat, werte) {
+  return kosten.pflege * (1 - zuschlag(monat, werte)) + kosten.unterkunft + kosten.investition;
+}
+
+// Anstieg je Bestandteil von Juli 2025 bis Juli 2026 im Bund.
+export function anstieg(werte, bund) {
+  return {
+    pflege: werte.pflegeJetzt.wert / werte.pflegeVorjahr.wert - 1,
+    unterkunft: bund.unterkunft / werte.unterkunftVorjahr.wert - 1,
+    investition: bund.investition / werte.investitionVorjahr.wert - 1,
+  };
+}
+
+const KEIN_ANSTIEG = { pflege: 0, unterkunft: 0, investition: 0 };
+
+// Monat für Monat: erst zahlt die Rente, dann das Ersparte bis zum geschützten Rest, dann das Sozialamt.
+// monate = volle Monate, die ohne Sozialamt bezahlt sind, oder null, wenn das Geld den ganzen Zeitraum reicht.
+export function verlauf({ kosten, rente, erspartes, rate = KEIN_ANSTIEG, dauer = 120 }, werte) {
+  if (!(rente >= 0) || !(erspartes >= 0) || !Object.keys(KEIN_ANSTIEG).every(k => kosten[k] >= 0)) return null;
+  let frei = Math.max(0, erspartes - werte.schonvermoegen.wert), monate = null;
+  const jahre = [];
+  for (let monat = 1; monat <= dauer; monat++) {
+    const jahr = Math.floor((monat - 1) / 12);
+    const heute = Object.fromEntries(Object.keys(KEIN_ANSTIEG).map(k => [k, kosten[k] * (1 + rate[k]) ** jahr]));
+    const bedarf = eigenanteil(heute, monat, werte) + barbetrag(werte);
+    const ausRente = Math.min(rente, bedarf);
+    const ausErspartem = Math.min(frei, bedarf - ausRente);
+    const amt = bedarf - ausRente - ausErspartem;
+    frei -= ausErspartem;
+    if (amt > 0.005 && monate === null) monate = monat - 1;
+    const summe = jahre[jahr] ??= { bedarf: 0, rente: 0, erspartes: 0, amt: 0 };
+    summe.bedarf += bedarf / 12;
+    summe.rente += ausRente / 12;
+    summe.erspartes += ausErspartem / 12;
+    summe.amt += amt / 12;
+  }
+  return { monate, jahre };
+}
+
+export function dauerText(monate) {
+  const j = Math.floor(monate / 12), m = monate % 12;
+  const jahre = j && `${j} ${j === 1 ? "Jahr" : "Jahre"}`, rest = m && `${m} ${m === 1 ? "Monat" : "Monate"}`;
+  return [jahre, rest].filter(Boolean).join(" und ") || "keinen Monat";
+}
+
+// Liest deutsche Eingaben: "1.234,5", "1 234", "12,5".
+export function zahl(text) {
+  const t = text.trim().replace(/\s/g, "");
+  if (!/^\d{1,3}(\.\d{3})+(,\d+)?$|^\d+([.,]\d+)?$/.test(t)) return NaN;
+  return Number(/^\d{1,3}(\.\d{3})+(,|$)/.test(t) ? t.replace(/\./g, "").replace(",", ".") : t.replace(",", "."));
+}

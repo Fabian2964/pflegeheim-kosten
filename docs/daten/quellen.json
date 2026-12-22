@@ -1,0 +1,152 @@
+[
+ {
+  "id": "vdek",
+  "name": "Verband der Ersatzkassen: Eigenanteile im Pflegeheim",
+  "url": "https://www.vdek.com/presse/daten/f_pflegeversicherung.html",
+  "rolle": "Hauptdaten",
+  "lizenz": {
+   "name": "Für Medienredaktionen kostenfrei nutzbar, für das Bezahlangebot noch zu klären",
+   "url": "https://www.vdek.com/presse/daten.html#urheberrecht",
+   "status": "prüfen"
+  },
+  "stand": "2026-07",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "halbjährlich, Januar und Juli",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "vdek-presse",
+  "name": "Verband der Ersatzkassen: Anstieg binnen eines Jahres",
+  "url": "https://www.vdek.com/presse/pressemitteilungen/2026/stationaere-pflege-eigenanteile-juli-2026.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Für Medienredaktionen kostenfrei nutzbar, für das Bezahlangebot noch zu klären",
+   "url": "https://www.vdek.com/presse/daten.html#urheberrecht",
+   "status": "prüfen"
+  },
+  "stand": "2026-07",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "halbjährlich, Januar und Juli",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "destatis",
+  "name": "Statistisches Bundesamt: Pflegestatistik 2025",
+  "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Gesundheit/Pflege/_inhalt.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Nutzung mit Quellenangabe gestattet",
+   "url": "https://www.destatis.de/DE/Service/Impressum/copyright-allgemein.html",
+   "status": "frei"
+  },
+  "stand": "2025-12-15",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "alle zwei Jahre",
+  "hoechstalterMonate": 30
+ },
+ {
+  "id": "sgb11-43c",
+  "name": "§ 43c SGB XI: Zuschlag der Pflegekasse",
+  "url": "https://www.gesetze-im-internet.de/sgb_11/__43c.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Amtliches Werk, § 5 UrhG",
+   "url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "sgb12-27b",
+  "name": "§ 27b SGB XII: Barbetrag im Heim",
+  "url": "https://www.gesetze-im-internet.de/sgb_12/__27b.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Amtliches Werk, § 5 UrhG",
+   "url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "regelbedarf",
+  "name": "Anlage zu § 28 SGB XII: Regelbedarfsstufen",
+  "url": "https://www.gesetze-im-internet.de/sgb_12/anlage.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Amtliches Werk, § 5 UrhG",
+   "url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+   "status": "frei"
+  },
+  "stand": "2026",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "jährlich zum Januar",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "schonvermoegen",
+  "name": "Verordnung zu § 90 SGB XII: geschütztes Vermögen",
+  "url": "https://www.gesetze-im-internet.de/bshg_88abs2dv_1988/BSHG%C2%A788Abs2DV_1988.pdf",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Amtliches Werk, § 5 UrhG",
+   "url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "sgb12-94",
+  "name": "§ 94 SGB XII: wann Kinder zahlen",
+  "url": "https://www.gesetze-im-internet.de/sgb_12/__94.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Amtliches Werk, § 5 UrhG",
+   "url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "sgb12-18",
+  "name": "§ 18 SGB XII: ab wann Sozialhilfe gezahlt wird",
+  "url": "https://www.gesetze-im-internet.de/sgb_12/__18.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Amtliches Werk, § 5 UrhG",
+   "url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "reform",
+  "name": "Pflegeneuordnungsgesetz, Beschluss des Bundestags (Drucksache 727/26)",
+  "url": "https://dserver.bundestag.de/brd/2026/0727-26.pdf",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Amtliches Werk, § 5 UrhG",
+   "url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-22",
+  "rhythmus": "einmalig",
+  "hoechstalterMonate": 12
+ }
+]
