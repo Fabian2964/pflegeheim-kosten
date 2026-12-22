@@ -10,7 +10,7 @@ Hauptquelle sind die Eigenanteile des Verbands der Ersatzkassen (vdek) für 16 L
 
 ### Herkunft und Prüfung der Landeswerte
 
-Die Tabelle des vdek selbst war beim Bau nicht abrufbar. Die Teilbeträge stammen aus zwei Abschriften ([finanz.de](https://www.finanz.de/pflege/pflegeheim-kosten/), [pflegekosten-berechnen.de](https://www.pflegekosten-berechnen.de/pflegeheim)), die übereinstimmen. Mit Pressemitteilungen des vdek abgeglichen sind Bund, Baden-Württemberg, Bayern, Brandenburg, Bremen, Hamburg, Hessen, Nordrhein-Westfalen und Sachsen-Anhalt. Noch am Original zu prüfen: Berlin, Mecklenburg-Vorpommern, Niedersachsen, Rheinland-Pfalz, Saarland, Sachsen, Schleswig-Holstein und Thüringen.
+Die Tabelle des vdek selbst war beim Bau nicht abrufbar. Die Teilbeträge stammen aus zwei Abschriften ([finanz.de](https://www.finanz.de/pflege/pflegeheim-kosten/), [pflegekosten-berechnen.de](https://www.pflegekosten-berechnen.de/pflegeheim)), die übereinstimmen. Mit Veröffentlichungen des vdek abgeglichen, teils nur der Gesamtbetrag, sind der Bund und alle Länder außer Berlin, Niedersachsen, Sachsen und Schleswig-Holstein. Diese vier sind vor einer Veröffentlichung noch am Original zu prüfen.
 
 ### Aktualisieren (Januar und Juli)
 
