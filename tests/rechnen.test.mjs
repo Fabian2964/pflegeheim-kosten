@@ -63,6 +63,12 @@ test("bei Verheirateten bleibt der doppelte Betrag geschützt", () => {
   assert.equal(verlauf({ ...fall, erspartes: 20000, personen: 2 }, werte).monate, 0);
 });
 
+test("nennt den höchsten Monatsbetrag des Sozialamts, nicht den Jahresschnitt", () => {
+  // Hessen, zweites Heimjahr: 2233 × 0,7 + 1005 + 528 + 152,01 − 1500 = 1748,11 Euro.
+  const v = verlauf({ kosten: land("he"), rente: 1500, erspartes: 50000 }, werte);
+  assert.equal(v.amtHoechstens.toFixed(2), "1748.11");
+});
+
 test("steigende Preise verkürzen die Dauer", () => {
   const fall = { kosten: land("de"), rente: 1500, erspartes: 80000 }, rate = anstieg(werte, land("de"));
   assert.equal(rate.pflege.toFixed(3), "0.121");

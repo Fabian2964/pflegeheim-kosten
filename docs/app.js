@@ -53,7 +53,7 @@ function zeigeDauer(fall, rate, werte) {
   $("reicht").hidden = $("verlauf").hidden = !heute;
   $("fehler").hidden = !!heute;
   $("fehler").textContent = heute ? "" : "Bitte geben Sie die Beträge nur als Zahl ein, etwa 1.500.";
-  if (!heute) return zeigeKind(null);
+  if (!heute) return zeigeKind(0);
   const erste = heute.jahre[0], ohneErspartes = heute.jahre.every(j => j.erspartes + j.amt < 0.5);
   const grenze = euro(fall.personen * werte.schonvermoegen.wert), eigen = `${euro(barbetrag(werte))} für persönliche Ausgaben`;
   $("reicht").firstElementChild.textContent = ohneErspartes ? "Ihre Rente reicht" : "Ihr Erspartes reicht";
@@ -66,14 +66,13 @@ function zeigeDauer(fall, rate, werte) {
     : `Steigen die Preise weiter wie zuletzt und die Rente nicht, reicht es ${dauerText(teurer.monate)}.`;
   $("partner-hinweis").hidden = fall.personen === 1 || heute.monate === 0;
   zeigeVerlauf(heute.jahre);
-  zeigeKind(heute.jahre);
+  zeigeKind(heute.amtHoechstens);
 }
 
-function zeigeKind(jahre) {
-  const hoechstens = jahre ? Math.max(...jahre.map(j => j.amt)) : 0;
+function zeigeKind(hoechstens) {
   $("kind-antwort").textContent = wahl("kind") === "nein" ? "Dann zahlt es nichts. Die Grenze gilt für jedes Kind einzeln, das Einkommen von Schwiegerkindern zählt nicht mit."
     : hoechstens < 0.5 ? "Solange Rente und Erspartes reichen, zahlt es trotzdem nichts."
-    : `Dann kann das Sozialamt Geld zurückfordern, aber höchstens das, was es selbst zahlt. In Ihrem Fall sind das je nach Heimjahr bis zu ${euro(hoechstens)} im Monat. Wie viel es wird, hängt vom Einkommen des Kindes ab.`;
+    : `Dann kann das Sozialamt Geld zurückfordern, aber höchstens das, was es selbst zahlt. In Ihrem Fall sind das je nach Monat bis zu ${euro(hoechstens)} im Monat. Wie viel es wird, hängt vom Einkommen des Kindes ab.`;
 }
 
 function zeige({ laender, werte }) {
