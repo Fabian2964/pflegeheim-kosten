@@ -5,6 +5,7 @@ const $ = id => document.getElementById(id);
 const ganz = n => Math.round(n).toLocaleString("de-DE");
 const euro = n => ganz(n) + " €";
 const prozent = n => Math.round(n * 100) + " Prozent";
+const wahl = name => document.querySelector(`input[name=${name}]:checked`).value;
 const element = (name, text = "", klasse = "") => Object.assign(document.createElement(name), { textContent: text, className: klasse });
 const TEILE = ["pflege", "unterkunft", "investition"], ZAHLER = ["rente", "erspartes", "amt"];
 const JAHRE = 5; // Heimjahre in der Grafik
@@ -50,18 +51,29 @@ function zeigeVerlauf(jahre) {
 function zeigeDauer(fall, rate, werte) {
   const heute = verlauf(fall, werte), teurer = verlauf({ ...fall, rate }, werte);
   $("reicht").hidden = $("verlauf").hidden = !heute;
-  if (!heute) return;
+  $("fehler").hidden = !!heute;
+  $("fehler").textContent = heute ? "" : "Bitte geben Sie die Beträge nur als Zahl ein, etwa 1.500.";
+  if (!heute) return zeigeKind(null);
   const erste = heute.jahre[0], ohneErspartes = heute.jahre.every(j => j.erspartes + j.amt < 0.5);
-  const grenze = euro(werte.schonvermoegen.wert), eigen = `${euro(barbetrag(werte))} für persönliche Ausgaben`;
+  const grenze = euro(fall.personen * werte.schonvermoegen.wert), eigen = `${euro(barbetrag(werte))} für persönliche Ausgaben`;
   $("reicht").firstElementChild.textContent = ohneErspartes ? "Ihre Rente reicht" : "Ihr Erspartes reicht";
   $("dauer").textContent = ohneErspartes ? "für die Heimkosten" : heute.monate === null ? "länger als 10 Jahre" : heute.monate === 0 ? "nicht für den ersten Monat" : dauerText(heute.monate);
   $("danach").textContent = ohneErspartes ? "Sie müssen Ihr Erspartes bei heutigen Preisen nicht angreifen."
     : heute.monate === null ? `Im ersten Jahr fehlen neben der Rente ${euro(erste.erspartes)} im Monat, ${eigen} eingerechnet.`
     : heute.monate === 0 ? `Bis ${grenze} sind geschützt. Beantragen Sie Hilfe zur Pflege beim Sozialamt, bevor Sie einziehen.`
-    : `Im ersten Jahr fehlen neben der Rente ${euro(erste.erspartes + erste.amt)} im Monat, ${eigen} eingerechnet. Danach springt das Sozialamt ein, ${grenze} bleiben Ihnen.`;
+    : `Im ersten Jahr fehlen neben der Rente ${euro(erste.erspartes + erste.amt)} im Monat, ${eigen} eingerechnet. Danach springt das Sozialamt ein, ${grenze} bleiben ${fall.personen === 2 ? "Ihnen beiden" : "Ihnen"}.`;
   $("teurer").textContent = teurer.monate === heute.monate ? ""
     : `Steigen die Preise weiter wie zuletzt und die Rente nicht, reicht es ${dauerText(teurer.monate)}.`;
+  $("partner-hinweis").hidden = fall.personen === 1 || heute.monate === 0;
   zeigeVerlauf(heute.jahre);
+  zeigeKind(heute.jahre);
+}
+
+function zeigeKind(jahre) {
+  const hoechstens = jahre ? Math.max(...jahre.map(j => j.amt)) : 0;
+  $("kind-antwort").textContent = wahl("kind") === "nein" ? "Dann zahlt es nichts. Die Grenze gilt für jedes Kind einzeln, das Einkommen von Schwiegerkindern zählt nicht mit."
+    : hoechstens < 0.5 ? "Solange Rente und Erspartes reichen, zahlt es trotzdem nichts."
+    : `Dann kann das Sozialamt Geld zurückfordern, aber höchstens das, was es selbst zahlt. In Ihrem Fall sind das je nach Heimjahr bis zu ${euro(hoechstens)} im Monat. Wie viel es wird, hängt vom Einkommen des Kindes ab.`;
 }
 
 function zeige({ laender, werte }) {
@@ -76,7 +88,9 @@ function zeige({ laender, werte }) {
   $("erklaerung").textContent = gueltig
     ? `im Monat${eigenes ? " in diesem Heim" : land.id === "de" ? " im Bundesdurchschnitt" : `, Durchschnitt ${land.id === "sl" ? "im" : "in"} ${land.name}`}. Ab dem vierten Jahr sind es ${euro(eigenanteil(kosten, 37, werte))}, weil der Zuschlag der Pflegekasse steigt.`
     : "Bitte prüfen Sie die Preise des Heims.";
-  const fall = { kosten, rente: zahl($("rente").value || "0"), erspartes: zahl($("erspartes").value || "0") };
+  const personen = Number(wahl("stand"));
+  $("erspartes-name").textContent = personen === 2 ? "Gemeinsames Erspartes" : "Erspartes";
+  const fall = { kosten, personen, rente: zahl($("rente").value || "0"), erspartes: zahl($("erspartes").value || "0") };
   zeigeDauer(fall, anstieg(werte, laender[0]), werte);
 }
 
@@ -87,12 +101,18 @@ try {
   zeigeQuellen(quellen, stand);
   $("land").replaceChildren(...laender.map(l => new Option(l.name, l.id)));
   $("kinder").textContent = euro(werte.kinderGrenze.wert);
-  $("schon").textContent = euro(werte.schonvermoegen.wert);
+  $("paar").textContent = euro(2 * werte.schonvermoegen.wert);
   $("barbetrag").textContent = euro(barbetrag(werte));
   $("verlauf-hinweis").textContent = `Heutige Preise, einschließlich ${euro(barbetrag(werte))} für persönliche Ausgaben.`;
   $("methodik-anstieg").textContent = `Die Grafik nutzt heutige Preise. Für das Ergebnis mit steigenden Preisen schreiben wir den bundesweiten Anstieg von Juli 2025 bis Juli 2026 jedes Jahr fort: Pflege ${prozent(rate.pflege)}, Unterkunft und Verpflegung ${prozent(rate.unterkunft)}, Investitionskosten ${prozent(rate.investition)}. Die Rente bleibt dabei gleich. Das ist eine Annahme, keine Prognose.`;
   const daten = { laender, werte };
   $("form").addEventListener("input", () => zeige(daten));
+  for (const knopf of document.querySelectorAll("input[name=kind]")) knopf.addEventListener("change", () => zeige(daten));
+  // Antippen markiert den alten Wert, Verlassen setzt die Tausenderpunkte.
+  for (const feld of document.querySelectorAll("input[inputmode]")) {
+    feld.addEventListener("focus", () => feld.select());
+    feld.addEventListener("blur", () => { const n = zahl(feld.value); if (n >= 0) feld.value = n.toLocaleString("de-DE"); });
+  }
   zeige(daten);
 } catch (fehler) {
   console.error(fehler);

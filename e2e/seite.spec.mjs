@@ -71,4 +71,24 @@ test("erklärt Sonderfälle", async ({ page }) => {
   await expect(page.locator("#reicht")).toContainText("nicht für den ersten Monat");
   await page.locator("#erspartes").fill("abc");
   await expect(page.locator("#reicht")).toBeHidden();
+  await expect(page.locator("#fehler")).toBeVisible();
+});
+
+test("berücksichtigt Ehepartner und Kinder", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#dauer")).toHaveText("1 Jahr und 9 Monate");
+  await page.getByLabel("Verheiratet").check();
+  await expect(page.getByLabel("Gemeinsames Erspartes")).toBeVisible();
+  await expect(page.locator("#danach")).toContainText("20.000 € bleiben Ihnen beiden");
+  await expect(page.locator("#dauer")).toHaveText("1 Jahr und 3 Monate");
+  await expect(page.locator("#kind-antwort")).toContainText("zahlt es nichts");
+  await page.getByLabel("Ja", { exact: true }).check();
+  await expect(page.locator("#kind-antwort")).toContainText("1.285 €");
+});
+
+test("setzt Tausenderpunkte und nimmt Eurozeichen an", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#rente").fill("1700 €");
+  await page.locator("#rente").blur();
+  await expect(page.locator("#rente")).toHaveValue("1.700");
 });

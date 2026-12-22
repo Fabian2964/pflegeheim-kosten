@@ -22,9 +22,10 @@ const KEIN_ANSTIEG = { pflege: 0, unterkunft: 0, investition: 0 };
 
 // Monat für Monat: erst zahlt die Rente, dann das Ersparte bis zum geschützten Rest, dann das Sozialamt.
 // monate = volle Monate, die ohne Sozialamt bezahlt sind, oder null, wenn das Geld den ganzen Zeitraum reicht.
-export function verlauf({ kosten, rente, erspartes, rate = KEIN_ANSTIEG, dauer = 120 }, werte) {
+// personen: 1 allein, 2 verheiratet. Dann sind beide Freibeträge geschützt.
+export function verlauf({ kosten, rente, erspartes, personen = 1, rate = KEIN_ANSTIEG, dauer = 120 }, werte) {
   if (!(rente >= 0) || !(erspartes >= 0) || !Object.keys(KEIN_ANSTIEG).every(k => kosten[k] >= 0)) return null;
-  let frei = Math.max(0, erspartes - werte.schonvermoegen.wert), monate = null;
+  let frei = Math.max(0, erspartes - personen * werte.schonvermoegen.wert), monate = null;
   const jahre = [];
   for (let monat = 1; monat <= dauer; monat++) {
     const jahr = Math.floor((monat - 1) / 12);
@@ -50,9 +51,9 @@ export function dauerText(monate) {
   return [jahre, rest].filter(Boolean).join(" und ") || "keinen Monat";
 }
 
-// Liest deutsche Eingaben: "1.234,5", "1 234", "12,5".
+// Liest deutsche Eingaben: "1.234,5", "1 234", "12,5", "1.500 €".
 export function zahl(text) {
-  const t = text.trim().replace(/\s/g, "");
+  const t = text.trim().replace(/[\s€]/g, "");
   if (!/^\d{1,3}(\.\d{3})+(,\d+)?$|^\d+([.,]\d+)?$/.test(t)) return NaN;
   return Number(/^\d{1,3}(\.\d{3})+(,|$)/.test(t) ? t.replace(/\./g, "").replace(",", ".") : t.replace(",", "."));
 }
