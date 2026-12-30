@@ -33,13 +33,11 @@ Die Seite nennt einzelne Zahlen mit Quelle und übernimmt keine Grafik. Der [vde
 
 ## Grenzen
 
-Durchschnitte je Land, einzelne Heime weichen ab. Bei Verheirateten ändert sich nur der geschützte Betrag, das Einkommen des Partners fehlt, weil das Sozialamt im Einzelfall entscheidet. Nicht enthalten: Wohneigentum, Schenkungen, Zinsen, Steuern, private Versicherungen, Beihilfe, Wohngeld und Pflegewohngeld (die Seite weist nur darauf hin). Das kürzere Ende der Spanne rechnet mit steigenden Preisen und einer einstellbaren Rentenerhöhung.
+Durchschnitte je Land, einzelne Heime weichen ab. Bei Verheirateten ändert sich nur der geschützte Betrag, das Einkommen des Partners fehlt, weil das Sozialamt im Einzelfall entscheidet. Ein Haus zählt nur als Verkaufserlös oder Miete, ohne Steuern und Verkaufsdauer. Nicht enthalten: Schenkungen, Zinsen, Steuern, private Versicherungen, Beihilfe, Wohngeld und Pflegewohngeld (die Seite weist nur darauf hin). Das kürzere Ende der Spanne rechnet mit steigenden Preisen und einer einstellbaren Rentenerhöhung.
 
 ## Später
 
-- Werte je Kreis und Heim, sobald eine Nutzung vereinbart ist
-- Wohneigentum
-- Heime in der Nähe mit Prüfergebnissen, Checkliste für Angehörige
+- Heime in der Nähe mit Preisen aus der Liste der Pflegekassen, sobald sie vorliegt (siehe `recherche/wettbewerb.md`), dazu Links zu den Prüfberichten
 
 ## Veröffentlichen
 

@@ -56,6 +56,11 @@ export function dauerText(monate) {
   return [jahre, rest].filter(Boolean).join(" und ") || "keinen Monat";
 }
 
+// Letzter bezahlter Monat, wenn der nächste Monat der erste ist.
+export function bisMonat(monate, heute = new Date()) {
+  return new Date(heute.getFullYear(), heute.getMonth() + monate, 1);
+}
+
 // Liest deutsche Eingaben: "1.234,5", "1 234", "12,5", "1.500 €".
 export function zahl(text) {
   const t = text.trim().replace(/[\s€]/g, "");
