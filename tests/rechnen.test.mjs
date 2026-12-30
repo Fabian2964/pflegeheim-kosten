@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { anstieg, barbetrag, dauerText, eigenanteil, verlauf, zahl } from "../docs/rechnen.js";
+import { anstieg, barbetrag, bisMonat, dauerText, eigenanteil, verlauf, zahl } from "../docs/rechnen.js";
 
 const lies = datei => JSON.parse(readFileSync(new URL(`../docs/daten/${datei}`, import.meta.url), "utf8"));
 const { werte } = lies("werte.json"), laender = lies("laender.json"), quellen = lies("quellen.json");
@@ -96,8 +96,14 @@ test("die Rente steigt nach je zwölf Monaten", () => {
 
 // vdek liefert laender.json, die übrigen belegen Aussagen im Text.
 test("jede Quelle wird genutzt", () => {
-  const genutzt = new Set(["vdek", "sgb12-18", "sgb12-19", "sgb12-90", "sgb12-92", "reform", "wohngeld", "pflegewohngeld-nw", "pflegewohngeld-sh", ...Object.values(werte).flatMap(w => w.quellen)]);
+  const genutzt = new Set(["vdek", "sgb12-18", "sgb12-19", "sgb12-90", "sgb12-91", "sgb12-92", "heimplatz", "reform", "wohngeld", "pflegewohngeld-nw", "pflegewohngeld-sh", ...Object.values(werte).flatMap(w => w.quellen)]);
   assert.deepEqual(quellen.map(q => q.id).filter(id => !genutzt.has(id)), []);
+});
+
+test("nennt den letzten bezahlten Monat", () => {
+  const heute = new Date(2026, 11, 31), monat = n => { const d = bisMonat(n, heute); return [d.getFullYear(), d.getMonth() + 1]; };
+  assert.deepEqual(monat(1), [2027, 1]);
+  assert.deepEqual(monat(20), [2028, 8]);
 });
 
 test("schreibt Dauern aus", () => {

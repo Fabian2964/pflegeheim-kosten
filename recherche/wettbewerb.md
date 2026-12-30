@@ -12,6 +12,20 @@
 
 Die Seiten wurden als Text gelesen, nicht im Browser bedient.
 
+## Heimsuche (Stand 30. Dezember 2026)
+
+| Angebot | Preis je Heim | Qualität | Reichweite des Geldes |
+|---|---|---|---|
+| Pflegelotse (vdek), AOK-Pflegenavigator | ja, laut Dritten, selbst nicht angesehen | amtliche Prüfergebnisse | ungeprüft |
+| [pflegeheimkarte.de](https://pflegeheimkarte.de/methodik/) | nein, nur Landeswerte | Google-Sterne, Links zu den Portalen | nicht gefunden |
+| [heimwahl.de](https://heimwahl.de/) | bei den gezeigten Heimen auf Anfrage | Bewertungen | ungeprüft |
+| [altenheimefinden.de](https://altenheimefinden.de/) | nein | Ratgeber | nein |
+| [Heimkompass, Report](https://www.heimkompass.de/pflegekosten-report) | nur je Ort und Land, ohne Investitionskosten | ungeprüft | nein |
+
+Möglicher Zusatznutzen: konkretes Heim, echter Preis und wie lange das eigene Geld dort reicht.
+
+Datenzugang: [Preise](https://www.vdek.com/vertragspartner/Pflegeversicherung/Pflegelotse/_jcr_content/par/download_415898711/file.res/Leistungs_und%20_Preisdaten_Allgemeine_Nutzungsbedingungen.pdf) kostenlos nach Registrierung, nur nicht gewerblich, nicht in Bezahlangeboten. [Prüfergebnisse](https://www.vdek.com/vertragspartner/Pflegeversicherung/Pflegelotse/_jcr_content/par/download_223948164/file.res/Allgemeine-Nutzungsbedingungen-vom-30062026-inkl-Anlagen.pdf) nur mit Vertrag, Betriebsnummer und Verwaltungskosten.
+
 ## Zusatznutzen dieser Seite
 
 Unter den geprüften Angeboten rechnet keines alles zusammen: Landeswerte, steigende Zuschläge über die Heimjahre, Rente und Erspartes bis zu dem Monat, in dem das Sozialamt einspringt. Dazu kommt ein zweites Ergebnis für weiter steigende Preise. Ohne Werbung und Kontaktabfrage.
