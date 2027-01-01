@@ -132,3 +132,8 @@ input::placeholder{color:var(--grau);opacity:1}
 .texte>details>p{padding:0 0 12px}
 .texte summary h3{display:inline;color:var(--blau)}
 @media print{.schritt+.schritt{margin-top:0}#merken-zeile{display:none}}
+#familienstand>p:first-child{margin-top:12px}
+.segment span{text-align:center}
+.gruppe>label:has(#haus){flex-wrap:wrap}
+.gruppe>label:has(#haus)>span{width:100%}
+#haus{max-width:100%}

@@ -60,7 +60,7 @@ test("führt in vier Fragen zum Ergebnis", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#schritt-stand")).toHaveText("Frage 1 von 4");
   await expect(page.locator("#ergebnis")).toBeHidden();
-  await page.getByLabel("Für Eltern").check();
+  await page.getByLabel("Ein Elternteil").check();
   await weiter(page);
   await expect(page.getByRole("heading", { name: "Wo liegt das Heim?" })).toBeFocused();
   await page.getByLabel("Bundesland").selectOption({ label: "Baden-Württemberg" });
@@ -99,7 +99,7 @@ test("geht in der Führung zurück, auch mit dem Browser", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#land option").first()).toBeAttached();
   await weiter(page);
-  await page.getByLabel("Bisher im Heim, Monate").fill("5");
+  await page.locator("#heimmonate").fill("5");
   await weiter(page);
   await page.getByRole("button", { name: "Zurück" }).click();
   await expect(page.locator("#schritt-stand")).toHaveText("Frage 2 von 4");
@@ -140,8 +140,8 @@ test("führt vom Bundesland bis zum Sozialamt", async ({ page }) => {
   await page.getByLabel("Bundesland").selectOption({ label: "Baden-Württemberg" });
   await expect(page.locator("#wert")).toHaveText("3.657 €");
   await expect(page.locator("#erklaerung")).toContainText("2.216 €");
-  await page.getByLabel("Rente im Monat").fill("1.700");
-  await page.getByLabel("Erspartes", { exact: false }).first().fill("60.000");
+  await page.getByLabel("Ihre Monatsrente, netto").fill("1.700");
+  await page.getByLabel("Ihr Erspartes").fill("60.000");
   await expect(page.locator("#dauer")).toHaveText("Das sind rund 2 Jahre.");
   await expect(page.locator("#tabelle tr")).toHaveCount(5);
 });
@@ -171,11 +171,11 @@ test("berücksichtigt Ehepartner und Kinder", async ({ page }) => {
   await ohneFuehrung(page);
   await expect(page.locator("#dauer")).toHaveText("Das sind rund 1 Jahr und 8 Monate.");
   await page.getByLabel("Verheiratet").check();
-  await expect(page.getByLabel("Gemeinsames Erspartes")).toBeVisible();
+  await expect(page.getByLabel("Gemeinsames Erspartes mit Ihrem Partner")).toBeVisible();
   await expect(page.locator("#danach")).toContainText("20.000 € bleiben Ihnen beiden");
   await expect(page.locator("#dauer")).toHaveText("Das sind rund 1 Jahr und 3 Monate.");
   await expect(page.locator("#kind-antwort")).toContainText("zahlt es nichts");
-  await page.getByText("Kinder: nur selten").click();
+  await page.getByText("Ihre Kinder: nur selten").click();
   await page.getByLabel("Ja", { exact: true }).check();
   await expect(page.locator("#kind-antwort")).toContainText("1.703 €");
 });
@@ -192,12 +192,12 @@ test("zeigt eine Spanne und folgt der Rentenerhöhung", async ({ page }) => {
 
 test("berücksichtigt die bisherige Heimzeit", async ({ page }) => {
   await ohneFuehrung(page);
-  await page.getByLabel("Bisher im Heim, Monate").fill("36");
-  await expect(page.locator("#wert-titel")).toHaveText("Eigenanteil heute");
+  await page.locator("#heimmonate").fill("36");
+  await expect(page.locator("#wert-titel")).toHaveText("Ihr Eigenanteil heute");
   await expect(page.locator("#wert")).toHaveText("2.111 €");
   await expect(page.locator("#dauer")).toHaveText("Das sind 3 Jahre und 8 Monate bis 4 Jahre und 4 Monate.");
   await expect(page.locator("#verlauf-titel")).toHaveText("Wer zahlt in den nächsten Jahren?");
-  await page.getByLabel("Bisher im Heim, Monate").fill("1,5");
+  await page.locator("#heimmonate").fill("1,5");
   await expect(page.locator("#wert")).toHaveText("–");
   await expect(page.locator("#fehler")).toBeVisible();
 });
@@ -211,7 +211,7 @@ test("nennt Pflegewohngeld nur, wo es das gibt", async ({ page }) => {
 
 test("gibt bei ungültiger Eingabe keine Entwarnung für Kinder", async ({ page }) => {
   await ohneFuehrung(page);
-  await page.getByText("Kinder: nur selten").click();
+  await page.getByText("Ihre Kinder: nur selten").click();
   await page.getByLabel("Ja", { exact: true }).check();
   await page.locator("#rente").fill("1.500,-");
   await expect(page.locator("#kind-antwort")).toHaveText("Bitte prüfen Sie zuerst Ihre Angaben oben.");
@@ -235,15 +235,41 @@ test("nennt ein Datum und den Zeitpunkt für das Sozialamt", async ({ page }) =>
 
 test("spricht Kinder und Partner passend an", async ({ page }) => {
   await ohneFuehrung(page);
-  await page.getByLabel("Für Eltern").check();
+  await page.getByLabel("Ein Elternteil").check();
   await expect(page.locator("#reicht-titel")).toHaveText("Das Ersparte reicht etwa bis");
   await expect(page.locator("#danach")).toContainText("bleiben Ihrem Elternteil");
   await expect(page.locator("#kind-antwort")).toContainText("Dann zahlen Sie nichts");
   await expect(page.locator("#angehoerige + #zuschuesse")).toBeVisible();
-  await page.getByLabel("Für Partner").check();
+  await page.getByLabel("Mein Partner").check();
   await expect(page.locator("#familienstand")).toBeHidden();
   await expect(page.locator("#danach")).toContainText("20.000 € bleiben Ihnen beiden");
   await expect(page.locator("#zuschuesse + #angehoerige")).toBeVisible();
+});
+
+test("sagt bei jeder Angabe, wer gemeint ist", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Ein Elternteil").check();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Was kostet das Pflegeheim?");
+  await expect(page.locator("#w-stand")).toHaveText("Familienstand Ihres Elternteils");
+  await weiter(page); await weiter(page);
+  await expect(page.getByLabel("Monatsrente Ihres Elternteils, netto")).toBeVisible();
+  await expect(page.locator("#w-geld-hinweis")).toHaveText("Ihr eigenes Geld zählt hier nicht.");
+  await page.locator("#rente").fill("1.500");
+  await page.getByLabel("Erspartes Ihres Elternteils").fill("50.000");
+  await weiter(page);
+  await expect(page.getByRole("heading", { name: "Besitzt Ihr Elternteil ein Haus oder eine Wohnung?" })).toBeVisible();
+  await expect(page.locator("#w-haus-hinweis")).toHaveText("Ihr eigenes Zuhause ist nicht gemeint.");
+  await weiter(page);
+  await expect(page.locator("#wert-titel")).toHaveText("Eigenanteil Ihres Elternteils im ersten Jahr");
+  await expect(page.locator("#amt-titel")).toHaveText("Müssen Sie als Kind zahlen?");
+  await expect(page.locator("#kind-frage")).toHaveText("Liegt Ihr eigenes Jahreseinkommen über 100.000 €?");
+  await page.getByLabel("Verheiratet").check();
+  await expect(page.getByLabel("Gemeinsames Erspartes Ihrer Eltern")).toBeVisible();
+  await expect(page.locator("#w-ehepartner")).toHaveText("Der andere Elternteil: häufig");
+  await page.getByLabel("Mein Partner").check();
+  await expect(page.getByLabel("Monatsrente Ihres Partners, netto")).toBeVisible();
+  await expect(page.locator("#w-ehepartner")).toHaveText("Sie als Ehepartner: häufig");
+  await expect(page.locator("#w-haus-partner")).toHaveText("Ich bleibe dort");
 });
 
 test("vergleicht zwei Heime", async ({ page }) => {
@@ -280,12 +306,12 @@ test("merkt sich Angaben nur auf Wunsch", async ({ page }) => {
   await page.reload();
   await page.getByRole("button", { name: "Fragen überspringen" }).click();
   await expect(page.locator("#rente")).toHaveValue("1.500");
-  await page.getByLabel("Für Eltern").check();
+  await page.getByLabel("Ein Elternteil").check();
   await page.locator("#rente").fill("1.800");
   await page.getByLabel("Angaben auf diesem Gerät merken").check();
   await page.reload();
   await expect(page.locator("#rente")).toHaveValue("1.800");
-  await expect(page.getByLabel("Für Eltern")).toBeChecked();
+  await expect(page.getByLabel("Ein Elternteil")).toBeChecked();
   await page.getByLabel("Angaben auf diesem Gerät merken").uncheck();
   expect(await page.evaluate(() => localStorage.length)).toBe(0);
 });

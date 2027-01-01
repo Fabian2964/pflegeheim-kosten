@@ -17,6 +17,47 @@ const ANREDE = {
   eltern: { erspartes: "Das Ersparte", rente: "Die Rente", wer: "Ihr Elternteil muss", bleibt: ["Ihrem Elternteil", "Ihren Eltern zusammen"], partner: "Der Elternteil zu Hause lebt vom eigenen Einkommen. Braucht er" },
   partner: { erspartes: "Ihr gemeinsames Erspartes", rente: "Die Rente", wer: "Sie müssen", bleibt: ["Ihnen beiden", "Ihnen beiden"], partner: "Sie leben zu Hause vom eigenen Einkommen. Brauchen Sie" },
 };
+// Jede Beschriftung sagt, wessen Geld, Haus oder Einkommen gemeint ist. Schlüssel sind die ids im Dokument.
+function worte(fuer, paar) {
+  const offen = "Noch nicht im Heim? Dann lassen Sie die 0 stehen.";
+  if (fuer === "eltern") return {
+    titel: "Was kostet das Pflegeheim?",
+    "w-stand": "Familienstand Ihres Elternteils",
+    "w-heimzeit": "Elternteil bisher im Heim, Monate", "w-heimzeit-hinweis": offen,
+    "w-geld": paar ? "Wie viel Geld haben Ihre Eltern?" : "Wie viel Geld hat Ihr Elternteil?",
+    "w-rente": paar ? "Monatsrente des Elternteils im Heim, netto" : "Monatsrente Ihres Elternteils, netto",
+    "w-erspartes": paar ? "Gemeinsames Erspartes Ihrer Eltern" : "Erspartes Ihres Elternteils",
+    "w-geld-hinweis": `Ihr eigenes Geld zählt hier nicht.${paar ? " Bei der Rente zählt nur der Elternteil im Heim, beim Ersparten zählen beide Eltern zusammen." : ""}`,
+    "w-haus-frage": paar ? "Besitzen Ihre Eltern ein Haus oder eine Wohnung?" : "Besitzt Ihr Elternteil ein Haus oder eine Wohnung?",
+    "w-haus": paar ? "Haus oder Wohnung Ihrer Eltern" : "Haus oder Wohnung Ihres Elternteils", "w-haus-partner": "Elternteil bleibt dort",
+    "w-haus-hinweis": "Ihr eigenes Zuhause ist nicht gemeint.",
+    "wert-titel": "Eigenanteil Ihres Elternteils", "w-zahlt": "Das zahlt Ihr Elternteil aus Rente und Erspartem. Ob Sie als Kind etwas zahlen müssen, steht weiter unten.",
+    "amt-titel": paar ? "Müssen Sie oder der andere Elternteil zahlen?" : "Müssen Sie als Kind zahlen?", "w-kind": "Sie als Kind: nur selten",
+    "kind-frage": "Liegt Ihr eigenes Jahreseinkommen über", "w-ehepartner": "Der andere Elternteil: häufig", "w-ehepartner-bleibt": "dem Elternteil zu Hause", "w-ehepartner-wohnt": "dieser Elternteil wohnt",
+  };
+  if (fuer === "partner") return {
+    titel: "Was kostet das Pflegeheim?",
+    "w-stand": "", "w-heimzeit": "Partner bisher im Heim, Monate", "w-heimzeit-hinweis": offen,
+    "w-geld": "Wie viel Geld haben Sie beide?", "w-rente": "Monatsrente Ihres Partners, netto", "w-erspartes": "Ihr gemeinsames Erspartes",
+    "w-geld-hinweis": "Bei der Rente zählt nur die Ihres Partners, beim Ersparten zählt alles, was Ihnen beiden gehört.",
+    "w-haus-frage": "Besitzen Sie beide ein Haus oder eine Wohnung?", "w-haus": "Ihr Haus oder Ihre Wohnung", "w-haus-partner": "Ich bleibe dort",
+    "w-haus-hinweis": "Es zählt auch, wenn es nur einem von Ihnen gehört.",
+    "wert-titel": "Eigenanteil Ihres Partners", "w-zahlt": "Das wird aus der Rente Ihres Partners und Ihrem gemeinsamen Ersparten bezahlt.",
+    "amt-titel": "Müssen Sie oder Kinder zahlen?", "w-kind": "Kinder Ihres Partners: nur selten",
+    "kind-frage": "Liegt das Jahreseinkommen eines Kindes über", "w-ehepartner": "Sie als Ehepartner: häufig", "w-ehepartner-bleibt": "Ihnen zu Hause", "w-ehepartner-wohnt": "Sie wohnen",
+  };
+  return {
+    titel: "Was kostet mich das Pflegeheim?",
+    "w-stand": "Ihr Familienstand", "w-heimzeit": "Sie bisher im Heim, Monate", "w-heimzeit-hinweis": offen,
+    "w-geld": "Wie viel Geld haben Sie?", "w-rente": "Ihre Monatsrente, netto", "w-erspartes": paar ? "Gemeinsames Erspartes mit Ihrem Partner" : "Ihr Erspartes",
+    "w-geld-hinweis": paar ? "Bei der Rente zählt nur Ihre eigene, beim Ersparten zählt auch das Ihres Partners." : "",
+    "w-haus-frage": "Besitzen Sie ein Haus oder eine Wohnung?", "w-haus": "Ihr Haus oder Ihre Wohnung", "w-haus-partner": "Mein Partner bleibt dort",
+    "w-haus-hinweis": paar ? "Es zählt auch, wenn es nur einem von Ihnen beiden gehört." : "",
+    "wert-titel": "Ihr Eigenanteil", "w-zahlt": "Das zahlen Sie aus Rente und Erspartem.",
+    "amt-titel": paar ? "Müssen Ihr Partner oder Ihre Kinder zahlen?" : "Müssen Ihre Kinder zahlen?", "w-kind": "Ihre Kinder: nur selten",
+    "kind-frage": "Liegt das Jahreseinkommen eines Ihrer Kinder über", "w-ehepartner": "Ihr Ehepartner: häufig", "w-ehepartner-bleibt": "Ihrem Partner zu Hause", "w-ehepartner-wohnt": "Ihr Partner wohnt",
+  };
+}
 const HAUS = {
   "": "Kein Haus eingerechnet.",
   partner: "Ein angemessenes Haus, in dem der Ehepartner wohnt, ist in der Regel geschützt. Wir rechnen es nicht ein.",
@@ -125,8 +166,7 @@ function zeigeDauer(fall, rate, werte) {
 
 function zeigeKind(hoechstens, { fuer, haus }) {
   const selbst = fuer === "eltern", nichts = selbst ? "zahlen Sie" : "zahlt es";
-  $("kind-frage").textContent = selbst ? "Haben Sie selbst" : "Hat ein Kind";
-  $("kind-antwort").textContent = wahl("kind") === "nein" ? `Dann ${nichts} nichts. Die Grenze gilt für jedes Kind einzeln, ${selbst ? "auch für Ihre Geschwister. Das" : "das"} Einkommen von Schwiegerkindern zählt nicht mit.`
+  $("kind-antwort").textContent = wahl("kind") === "nein" ? `Dann ${nichts} nichts. Die Grenze gilt für jedes Kind einzeln, ${selbst ? "auch für Ihre Geschwister. Das Einkommen Ihres Ehepartners" : "das Einkommen von Schwiegerkindern"} zählt nicht mit.`
     : hoechstens === null ? "Bitte prüfen Sie zuerst Ihre Angaben oben."
     : hoechstens < 0.5 ? `Solange Rente und Erspartes reichen, ${nichts} trotzdem nichts.`
     : `Dann kann das Sozialamt Geld zurückfordern, aber höchstens das, was es selbst zahlt. In ${selbst ? "diesem" : "Ihrem"} Fall sind das bei heutigen Preisen bis zu ${euro(hoechstens)} im Monat${haus === "miete" ? ", falls das Haus nicht eingesetzt werden muss" : ""}. Wie viel es wird, hängt ${selbst ? "von Ihrem Einkommen" : "vom Einkommen des Kindes"} ab.`;
@@ -199,7 +239,6 @@ function zeige({ laender, werte }) {
   const eins = preise(land), zwei = preise(land, "2"), { kosten } = eins;
   const heimmonate = zahl($("heimmonate").value || "0"), heimzeitGueltig = Number.isInteger(heimmonate);
   const gueltig = TEILE.every(t => kosten[t] >= 0) && heimzeitGueltig;
-  $("wert-titel").textContent = heimmonate > 0 ? "Eigenanteil heute" : "Eigenanteil im ersten Jahr";
   $("pflegewohngeld").hidden = !PFLEGEWOHNGELD.includes(land.id);
   $("pflegewohngeld-land").textContent = land.name;
   $("wert").textContent = gueltig ? euro(eigenanteil(kosten, heimmonate + 1, werte)) : "–";
@@ -209,7 +248,9 @@ function zeige({ laender, werte }) {
   // Wer für den Partner rechnet, ist verheiratet, die Frage entfällt.
   $("familienstand").hidden = fuer === "partner";
   const personen = fuer === "partner" ? 2 : Number(wahl("stand"));
-  $("erspartes-name").textContent = personen === 2 ? "Gemeinsames Erspartes" : "Erspartes";
+  for (const [id, text] of Object.entries(worte(fuer, personen === 2))) $(id).textContent = text;
+  $("wert-titel").textContent += heimmonate > 0 ? " heute" : " im ersten Jahr";
+  $("kind-frage").textContent += ` ${euro(werte.kinderGrenze.wert)}?`;
   $("haus").querySelector("[value=partner]").hidden = $("haus").querySelector("[value=partner]").disabled = personen === 1;
   if (personen === 1 && $("haus").value === "partner") $("haus").value = "";
   const haus = $("haus").value;
@@ -299,7 +340,6 @@ try {
   zeigeQuellen(quellen, stand);
   $("land").replaceChildren(...laender.map(l => new Option(l.name, l.id)));
   $("rentenplus").value = plus(werte.rentenplus.wert);
-  $("kinder").textContent = euro(werte.kinderGrenze.wert);
   $("paar").textContent = euro(2 * werte.schonvermoegen.wert);
   $("barbetrag").textContent = euro(barbetrag(werte));
   $("verlauf-hinweis").textContent = `Heutige Preise, einschließlich ${euro(barbetrag(werte))} für persönliche Ausgaben.`;
