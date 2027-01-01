@@ -118,6 +118,9 @@ test("liest deutsche Zahlen", () => {
   assert.equal(zahl("200 000"), 200000);
   assert.equal(zahl("1.000"), 1000);
   assert.equal(zahl("1500 €"), 1500);
+  assert.equal(zahl("1500 Euro"), 1500);
+  assert.equal(zahl("0,125"), 0.125);
+  assert.ok(Number.isNaN(zahl("1,500")));
   assert.ok(Number.isNaN(zahl("abc")));
   assert.ok(Number.isNaN(zahl("")));
 });

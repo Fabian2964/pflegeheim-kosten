@@ -9,7 +9,7 @@ header p,.hinweis{color:var(--grau)}
 .hinweis{font-size:13px;margin:8px 16px}
 .karte .hinweis{margin:8px 0 0}
 .spalten{display:grid;gap:8px 32px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:760px){.spalten{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#ergebnis{padding-top:50px}}
+@media (min-width:760px){.spalten{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.spalten>*{grid-row:1}#form{grid-column:1}#ergebnis{grid-column:2;padding-top:50px}}
 .gruppe,.karte,details{background:var(--karte);border-radius:12px}
 .gruppe>label,.zeile{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:44px;padding:6px 16px}
 .gruppe>*+*{border-top:1px solid var(--linie)}
@@ -47,7 +47,6 @@ select{font:inherit;color:var(--blau);background:var(--karte);border:0;min-heigh
 select:focus-visible{outline:3px solid var(--blau);outline-offset:1px}
 .gruppe>label>span:has(select){min-width:0}
 .karte+.karte{margin-top:8px}
-@media (min-width:760px){.spalten>section{padding-top:50px}}
 .mittel{font-size:28px;font-weight:700;line-height:1.2}
 .legende{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:0 0 12px;padding:0;font-size:15px}
 .legende li::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:var(--farbe)}
@@ -83,8 +82,6 @@ legend{padding:12px 16px 0;font-weight:600;font-size:15px}
 .segment legend,.frage legend{padding:0}
 .frage legend{font-weight:400;font-size:17px}
 #form details{margin-top:8px}
-#haus-angaben .gruppe>label>span:has(select){margin-left:auto;max-width:60%}
-#haus-angaben select{max-width:100%}
 #dauer{margin-top:4px}
 #vergleich h3{font-size:17px;margin:0}
 .texte ol,#fragen ul{margin:0;padding-left:20px}
@@ -106,3 +103,32 @@ button:focus-visible{outline:3px solid var(--blau);outline-offset:-3px}
 }
 #angebot fieldset{border-top:0}
 #angebot legend+label{border-top:0}
+/* Führung: je Schritt ein Teil des Formulars */
+body:not(.fuehrung) .nur-fuehrung,.fuehrung .nicht-fuehrung{display:none!important}
+.fuehrung .schritt,.fuehrung #form details,.fuehrung #merken-zeile,.fuehrung #ergebnis,.fuehrung main>section,.fuehrung .methodik,.fuehrung #kurz{display:none!important}
+.fuehrung[data-schritt="1"] [data-nr="1"],.fuehrung[data-schritt="2"] [data-nr="2"],.fuehrung[data-schritt="3"] [data-nr="3"],.fuehrung[data-schritt="4"] [data-nr="4"]{display:block!important}
+.fuehrung[data-schritt="4"] #merken-zeile{display:block!important}
+.fuehrung .spalten{grid-template-columns:minmax(0,480px)}
+.fuehrung .schritt h2{font-size:24px;line-height:1.2;text-transform:none;color:var(--text);margin:12px 0 16px}
+.fuehrung .hinweis{font-size:15px;margin:12px 0}
+.fuehrung:not([data-schritt="1"]) header p,.fuehrung:not([data-schritt="1"]) #ueberspringen{display:none}
+h2:focus,#ergebnis:focus{outline:none}
+#schritt-stand{margin:16px 0 8px;color:var(--grau);font-size:15px}
+#fortschritt>div{display:flex;gap:4px}
+#fortschritt i{flex:1;height:4px;border-radius:2px;background:var(--linie)}
+[data-schritt="1"] #fortschritt i:nth-child(-n+1),[data-schritt="2"] #fortschritt i:nth-child(-n+2),[data-schritt="3"] #fortschritt i:nth-child(-n+3),[data-schritt="4"] #fortschritt i{background:var(--blau)}
+#knoepfe{margin-top:24px}
+#weiter{background:var(--blau);color:var(--auf-blau);border-radius:12px;min-height:50px}
+#weiter:focus-visible{outline-offset:2px}
+#zurueck,#ueberspringen,#fragen-neu{font-weight:400;border-radius:12px;margin-top:4px}
+:root{--auf-blau:#fff}
+@media (prefers-color-scheme:dark){:root{--auf-blau:#000}}
+.schritt+.schritt,#merken-zeile{margin-top:8px}
+.feldfehler{margin:0;padding:0 16px 12px;color:var(--rot);font-size:15px}
+.gruppe>*+.feldfehler{border-top:0}
+input::placeholder{color:var(--grau);opacity:1}
+.texte>details{margin:0;border-radius:0;background:none}
+.texte>details>:not(summary){margin-left:16px;margin-right:16px}
+.texte>details>p{padding:0 0 12px}
+.texte summary h3{display:inline;color:var(--blau)}
+@media print{.schritt+.schritt{margin-top:0}#merken-zeile{display:none}}

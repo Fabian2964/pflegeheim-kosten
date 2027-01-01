@@ -1,5 +1,5 @@
 import { standText, ueberfaellig, zuAlt } from "./aktuell.js";
-import { anstieg, barbetrag, bisMonat, dauerText, eigenanteil, verlauf, zahl } from "./rechnen.js";
+import { TAUSENDERKOMMA, anstieg, barbetrag, bisMonat, dauerText, eigenanteil, verlauf, zahl } from "./rechnen.js";
 
 const $ = id => document.getElementById(id);
 const ganz = n => Math.round(n).toLocaleString("de-DE");
@@ -18,11 +18,26 @@ const ANREDE = {
   partner: { erspartes: "Ihr gemeinsames Erspartes", rente: "Die Rente", wer: "Sie müssen", bleibt: ["Ihnen beiden", "Ihnen beiden"], partner: "Sie leben zu Hause vom eigenen Einkommen. Brauchen Sie" },
 };
 const HAUS = {
-  "": "Ohne Auswahl rechnen wir das Haus nicht ein.",
+  "": "Kein Haus eingerechnet.",
   partner: "Ein angemessenes Haus, in dem der Ehepartner wohnt, ist in der Regel geschützt. Wir rechnen es nicht ein.",
   verkauf: "Der Erlös zählt zum Ersparten. Lässt sich das Haus nicht sofort verkaufen, kann das Sozialamt mit einem Darlehen überbrücken.",
   miete: "Die Miete zählt wie Rente. Reicht das Geld nicht mehr, kann das Sozialamt verlangen, dass auch das Haus eingesetzt wird, oder nur ein Darlehen geben.",
 };
+// Felder mit Namen für Fehlermeldungen. Pflichtfelder dürfen nicht leer sein, ein Hinweis sagt, was sonst gilt.
+const FELDER = {
+  rente: { name: "die Rente", leer: "Gibt es keine, geben Sie 0 ein." },
+  erspartes: { name: "das Ersparte", leer: "Gibt es keines, geben Sie 0 ein." },
+  heimmonate: { name: "die Monate im Heim", ganz: true },
+  erloes: { name: "den Erlös des Hauses", leer: "Eine Schätzung reicht." },
+  miete: { name: "die Miete", leer: "Eine Schätzung reicht." },
+  rentenplus: { name: "die Rentenerhöhung" },
+  pflege: { name: "den Pflegeanteil" }, unterkunft: { name: "Unterkunft und Verpflegung" }, investition: { name: "die Investitionskosten" },
+  pflege2: { name: "den Pflegeanteil" }, unterkunft2: { name: "Unterkunft und Verpflegung" }, investition2: { name: "die Investitionskosten" },
+};
+const SCHRITTE = 4, FERTIG = SCHRITTE + 1;
+const BEISPIEL = { rente: "1.500", erspartes: "50.000" };
+const unberuehrt = new Set(Object.keys(BEISPIEL)); // Felder, in denen noch der Beispielwert steht
+let schritt = 1, versucht = false; // versucht: in diesem Schritt wurde schon auf Weiter getippt
 const monatJahr = monate => bisMonat(monate).toLocaleDateString("de-DE", { month: "long", year: "numeric" });
 
 async function lade(datei) {
@@ -80,8 +95,6 @@ function datumSpanne(kurz, lang) {
 function zeigeDauer(fall, rate, werte) {
   const heute = verlauf({ ...fall, rentenplus: 0 }, werte), teurer = verlauf({ ...fall, rate }, werte);
   $("reicht").hidden = $("verlauf").hidden = !heute || !teurer;
-  $("fehler").hidden = !!heute && !!teurer;
-  $("fehler").textContent = heute && teurer ? "" : "Bitte geben Sie nur Zahlen ein, etwa 1.500, und bei den Monaten im Heim eine ganze Zahl.";
   if (!heute || !teurer) { zeigeKind(null, fall); return undefined; }
   const wort = ANREDE[fall.fuer], miete = fall.haus === "miete", einkommen = miete ? "Rente und Miete" : "der Rente";
   const erste = heute.jahre[0], ohneErspartes = heute.jahre.every(j => j.erspartes + j.amt < 0.5);
@@ -153,6 +166,34 @@ function preise(land, nummer = "") {
   return { kosten, eigene: TEILE.some(t => $(t + nummer).value.trim()) };
 }
 
+function fehlerText(id) {
+  const { name, leer, ganz: nurGanz } = FELDER[id], text = $(id).value.trim(), n = zahl(text);
+  if (!text) return leer ? `Bitte tragen Sie ${name} ein. ${leer}` : "";
+  if (TAUSENDERKOMMA.test(text)) return `Bitte prüfen Sie ${name}. Meinen Sie ${text.replaceAll(",", ".")}? Tausender trennt ein Punkt.`;
+  if (Number.isNaN(n)) return `Bitte prüfen Sie ${name}. Erlaubt sind nur Zahlen, etwa ${nurGanz ? "6" : id === "rentenplus" ? "2,5" : "1.500"}.`;
+  return nurGanz && !Number.isInteger(n) ? `Bitte prüfen Sie ${name}. Nötig ist eine ganze Zahl.` : "";
+}
+
+// Meldet Fehler direkt am Feld. Gibt die Texte zurück, die das Ergebnis verhindern.
+function pruefeFelder() {
+  const texte = [];
+  for (const id of Object.keys(FELDER)) {
+    const text = $(id).closest("label").hidden ? "" : fehlerText(id);
+    const zeigen = text && (schritt === FERTIG || versucht);
+    $(`${id}-fehler`).textContent = zeigen ? text : "";
+    $(`${id}-fehler`).hidden = !zeigen;
+    if (zeigen) $(id).setAttribute("aria-invalid", "true"); else $(id).removeAttribute("aria-invalid");
+    if (text && !id.endsWith("2")) texte.push(text);
+  }
+  $("fehler").textContent = texte.join(" ");
+  $("fehler").hidden = !texte.length;
+}
+
+function zeigeBeispiel() {
+  const offen = [unberuehrt.has("rente") && "Rente", unberuehrt.has("erspartes") && "Erspartes"].filter(Boolean);
+  $("beispiel").textContent = `${offen.length === 2 ? "Rente und Erspartes sind Beispielwerte, bitte anpassen. " : offen.length ? `${offen[0]} ist noch ein Beispielwert, bitte anpassen. ` : ""}Gilt für Pflegegrad 2 bis 5.`;
+}
+
 function zeige({ laender, werte }) {
   const land = laender.find(l => l.id === $("land").value), fuer = wahl("fuer");
   const eins = preise(land), zwei = preise(land, "2"), { kosten } = eins;
@@ -164,7 +205,7 @@ function zeige({ laender, werte }) {
   $("wert").textContent = gueltig ? euro(eigenanteil(kosten, heimmonate + 1, werte)) : "–";
   $("erklaerung").textContent = gueltig
     ? `im Monat${eins.eigene ? " in diesem Heim" : land.id === "de" ? " im Bundesdurchschnitt" : `, Durchschnitt ${land.id === "sl" ? "im" : "in"} ${land.name}`}. ${heimmonate >= 36 ? "Der höchste Zuschlag der Pflegekasse ist schon abgezogen." : `Ab dem vierten Heimjahr sind es ${euro(eigenanteil(kosten, 37, werte))}, weil der Zuschlag der Pflegekasse steigt.`}`
-    : heimzeitGueltig ? "Bitte prüfen Sie die Preise des Heims." : "Bitte prüfen Sie die Monate im Heim.";
+    : "";
   // Wer für den Partner rechnet, ist verheiratet, die Frage entfällt.
   $("familienstand").hidden = fuer === "partner";
   const personen = fuer === "partner" ? 2 : Number(wahl("stand"));
@@ -175,12 +216,12 @@ function zeige({ laender, werte }) {
   $("erloes-zeile").hidden = haus !== "verkauf";
   $("miete-zeile").hidden = haus !== "miete";
   $("haus-hinweis").textContent = HAUS[haus];
-  const erloes = haus === "verkauf" ? zahl($("erloes").value || "0") : 0, miete = haus === "miete" ? zahl($("miete").value || "0") : 0;
-  const fall = { kosten, personen, fuer, haus, heimmonate, rentenplus: zahl($("rentenplus").value || "0") / 100, rente: zahl($("rente").value || "0") + miete, erspartes: zahl($("erspartes").value || "0") + erloes };
-  $("druck-angaben").textContent = [
-    haus === "verkauf" && `Haus wird verkauft, Erlös ${euro(erloes)}.`, haus === "miete" && `Haus wird vermietet, Miete ${euro(miete)} im Monat.`, haus === "partner" && "Ehepartner bleibt im Haus.",
-    heimmonate > 0 && `Bisher ${heimmonate} ${heimmonate === 1 ? "Monat" : "Monate"} im Heim.`, `Rentenerhöhung im Jahr: ${$("rentenplus").value || "0"} %.`,
-  ].filter(Boolean).join(" ");
+  const erloes = haus === "verkauf" ? zahl($("erloes").value) : 0, miete = haus === "miete" ? zahl($("miete").value) : 0;
+  const fall = { kosten, personen, fuer, haus, heimmonate, rentenplus: zahl($("rentenplus").value || "0") / 100, rente: zahl($("rente").value) + miete, erspartes: zahl($("erspartes").value) + erloes };
+  $("druck-angaben").textContent = `Rentenerhöhung im Jahr: ${$("rentenplus").value || "0"} %.`;
+  $("ehepartner").hidden = personen === 1;
+  pruefeFelder();
+  zeigeBeispiel();
   const monate = zeigeDauer(fall, anstieg(werte, laender[0]), werte);
   zeigeSchritt(monate, haus);
   zeigeVergleich(zwei.eigene ? [{ name: eins.eigene ? "Erstes Heim" : "Durchschnitt", kosten }, { name: "Zweites Heim", kosten: zwei.kosten }] : [], fall, werte);
@@ -189,10 +230,48 @@ function zeige({ laender, werte }) {
   $("kurz").textContent = monate === undefined || !gueltig ? "Angaben prüfen" : `${$("wert").textContent} im Monat${monate > 0 ? `, reicht bis ${monatJahr(monate)}` : ""}`;
 }
 
+// Die Führung zeigt je Schritt einen Teil des Formulars. Danach steht das Ergebnis oben und alles bleibt änderbar.
+function zeigeStand(nr) {
+  schritt = nr;
+  versucht = false;
+  const fertig = nr === FERTIG;
+  document.body.classList.toggle("fuehrung", !fertig);
+  document.body.dataset.schritt = nr;
+  $("schritt-stand").textContent = `Frage ${Math.min(nr, SCHRITTE)} von ${SCHRITTE}`;
+  $("weiter").textContent = nr === SCHRITTE ? "Ergebnis zeigen" : "Weiter";
+  $("zurueck").hidden = nr === 1;
+  // Beispielwerte nur ohne Führung, sonst hielte man sie für die eigenen.
+  for (const id of unberuehrt) $(id).value = fertig ? BEISPIEL[id] : "";
+  // Mit eigenen Angaben zuerst das Ergebnis, sonst zuerst das Formular.
+  if (fertig) $("form")[unberuehrt.size ? "after" : "before"]($("ergebnis"));
+}
+
+// Der Zurück-Knopf des Browsers führt zur vorigen Frage. Im iframe bleibt der Verlauf der fremden Seite unberührt.
+function geheZu(nr, daten) {
+  zeigeStand(nr);
+  if (parent === window) history.pushState({ schritt: nr }, "");
+  zeige(daten);
+  springe();
+}
+function springe() {
+  const ziel = schritt === FERTIG ? $("ergebnis") : document.querySelector(`.schritt[data-nr="${schritt}"] h2`);
+  ziel.focus({ preventScroll: true });
+  if (parent === window) scrollTo(0, 0); else document.body.scrollIntoView();
+}
+function weiter(daten) {
+  versucht = true;
+  zeige(daten);
+  const falsch = document.querySelector(`.schritt[data-nr="${schritt}"] [aria-invalid]`);
+  if (falsch) return falsch.focus();
+  geheZu(schritt + 1, daten);
+  if (schritt === FERTIG) sichere();
+}
+
 // Nur auf Wunsch und nur auf diesem Gerät.
 const felder = () => [...document.querySelectorAll("#form input, #form select, input[name=kind]")];
 const schluessel = feld => feld.type === "radio" ? `${feld.name}=${feld.value}` : feld.id;
 function sichere() {
+  if (schritt !== FERTIG && $("merken").checked) return; // erst mit vollständigen Angaben
   try {
     if ($("merken").checked) localStorage.setItem(SPEICHER, JSON.stringify(Object.fromEntries(felder().map(f => [schluessel(f), f.type === "radio" ? f.checked : f.value]))));
     else localStorage.removeItem(SPEICHER);
@@ -201,13 +280,19 @@ function sichere() {
 function stelleHer() {
   try {
     const alt = JSON.parse(localStorage.getItem(SPEICHER));
-    if (!alt) return;
+    if (!alt) return false;
     for (const f of felder()) if (schluessel(f) in alt) f[f.type === "radio" ? "checked" : "value"] = alt[schluessel(f)];
     $("merken").checked = true;
-  } catch { /* gesperrter Speicher oder kaputter Eintrag: mit Beispielwerten weiter */ }
+    unberuehrt.clear();
+    return true;
+  } catch { return false; /* gesperrter Speicher oder kaputter Eintrag: mit der Führung beginnen */ }
 }
 
 $("form").addEventListener("submit", e => e.preventDefault());
+for (const id of Object.keys(FELDER)) {
+  $(id).closest("label").after(Object.assign(element("p", "", "feldfehler"), { id: `${id}-fehler`, hidden: true }));
+  $(id).setAttribute("aria-describedby", `${id}-fehler`);
+}
 try {
   const [quellen, stand, laender] = await Promise.all([lade("quellen.json"), lade("werte.json"), lade("laender.json")]);
   const { werte } = stand, rate = anstieg(werte, laender[0]);
@@ -221,7 +306,17 @@ try {
   $("methodik-anstieg").textContent = `Die Grafik nutzt heutige Preise. Für das Ergebnis mit steigenden Preisen schreiben wir den bundesweiten Anstieg von Juli 2025 bis Juli 2026 jedes Jahr fort: Pflege ${prozent(rate.pflege)}, Unterkunft und Verpflegung ${prozent(rate.unterkunft)}, Investitionskosten ${prozent(rate.investition)}. Die Rente steigt dabei jedes Jahr um den Wert, den Sie einstellen. Voreingestellt sind ${plus(werte.rentenplus.wert)} Prozent, der Durchschnitt bis 2040 in den Modellrechnungen der Bundesregierung. Das sind Annahmen, keine Prognosen.`;
   const daten = { laender, werte };
   const neu = () => { zeige(daten); sichere(); };
-  $("form").addEventListener("input", neu);
+  $("form").addEventListener("input", e => {
+    unberuehrt.delete(e.target.id);
+    // Für Kinder ist die Frage nach dem eigenen Einkommen wichtig, deshalb gleich offen.
+    if (e.target.name === "fuer") $("kinder-frage").open = e.target.value === "eltern";
+    neu();
+  });
+  $("form").addEventListener("submit", () => { if (schritt !== FERTIG) weiter(daten); });
+  $("zurueck").addEventListener("click", () => { if (parent === window) history.back(); else geheZu(schritt - 1, daten); });
+  $("ueberspringen").addEventListener("click", () => geheZu(FERTIG, daten));
+  $("fragen-neu").addEventListener("click", () => geheZu(1, daten));
+  addEventListener("popstate", e => { if (e.state?.schritt) { zeigeStand(e.state.schritt); zeige(daten); springe(); } });
   for (const knopf of document.querySelectorAll("input[name=kind]")) knopf.addEventListener("change", neu);
   $("merken").addEventListener("change", sichere);
   $("drucken").addEventListener("click", () => print());
@@ -231,12 +326,22 @@ try {
     feld.addEventListener("focus", () => feld.select());
     feld.addEventListener("blur", () => { const n = zahl(feld.value); if (n >= 0) feld.value = n.toLocaleString("de-DE"); });
   }
-  stelleHer();
+  zeigeStand(stelleHer() ? FERTIG : 1);
+  $("kinder-frage").open = wahl("fuer") === "eltern";
+  if (parent === window) history.replaceState({ schritt }, "");
   zeige(daten);
-  // Kurzfassung am unteren Rand, solange das Ergebnis nicht zu sehen ist. Im iframe gibt es keinen festen Rand.
-  if (parent === window) new IntersectionObserver(([e]) => { $("kurz").hidden = e.isIntersecting || e.boundingClientRect.top < 0; }, { rootMargin: "0px 0px -120px" }).observe($("ergebnis"));
+  // Kurzfassung am unteren Rand, solange man im Formular ist und das Ergebnis nicht sieht. Im iframe gibt es keinen festen Rand.
+  if (parent === window) {
+    const sichtbar = {};
+    const beobachter = new IntersectionObserver(eintraege => {
+      for (const e of eintraege) sichtbar[e.target.id] = e.isIntersecting;
+      $("kurz").hidden = sichtbar.ergebnis || !sichtbar.form;
+    }, { rootMargin: "0px 0px -120px" });
+    for (const id of ["form", "ergebnis"]) beobachter.observe($(id));
+  }
 } catch (fehler) {
   console.error(fehler);
+  document.body.classList.remove("fuehrung");
   $("erklaerung").textContent = "Die Daten konnten nicht geladen werden. Bitte laden Sie die Seite neu.";
 }
 

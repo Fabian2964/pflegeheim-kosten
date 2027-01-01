@@ -9,7 +9,7 @@
 <link rel="icon" href="symbol.svg">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="fuehrung" data-schritt="1">
 <main>
 <header>
   <h1>Was kostet mich das Pflegeheim?</h1>
@@ -18,38 +18,44 @@
 <p id="warnung" class="karte warnung" role="status" hidden>Diese Daten sind älter als vorgesehen. Bitte nutzen Sie das Ergebnis nur als Anhaltspunkt.</p>
 <div class="spalten">
 <form id="form" autocomplete="off" novalidate>
-  <h2>Für wen rechnen Sie?</h2>
-  <fieldset class="segment">
-    <legend class="verborgen">Für wen rechnen Sie?</legend>
-    <label><input type="radio" name="fuer" value="mich" checked><span>Für mich</span></label>
-    <label><input type="radio" name="fuer" value="eltern"><span>Für Eltern</span></label>
-    <label><input type="radio" name="fuer" value="partner"><span>Für Partner</span></label>
-  </fieldset>
-  <fieldset class="segment" id="familienstand">
-    <legend class="verborgen">Familienstand der Person im Heim</legend>
-    <label><input type="radio" name="stand" value="1" checked><span>Alleinstehend</span></label>
-    <label><input type="radio" name="stand" value="2"><span>Verheiratet</span></label>
-  </fieldset>
-  <div class="gruppe">
-    <label>Bundesland <span><select id="land"></select></span></label>
-    <label>Rente im Monat, netto <span><input id="rente" inputmode="decimal" value="1.500"> €</span></label>
-    <label><b id="erspartes-name">Erspartes</b> <span><input id="erspartes" inputmode="decimal" value="50.000"> €</span></label>
-  </div>
-  <p class="hinweis nur-druck" id="druck-angaben"></p>
-  <p class="hinweis" id="beispiel">Beispielwerte, bitte anpassen. Gilt für Pflegegrad 2 bis 5.</p>
-  <details id="genauer">
-    <summary>Heimzeit und Rentenerhöhung</summary>
+  <div class="nur-fuehrung" id="fortschritt"><p id="schritt-stand">Frage 1 von 4</p><div aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+  <section class="schritt" data-nr="1">
+    <h2 tabindex="-1">Für wen rechnen Sie?</h2>
+    <fieldset class="segment">
+      <legend class="verborgen">Für wen rechnen Sie?</legend>
+      <label><input type="radio" name="fuer" value="mich" checked><span>Für mich</span></label>
+      <label><input type="radio" name="fuer" value="eltern"><span>Für Eltern</span></label>
+      <label><input type="radio" name="fuer" value="partner"><span>Für Partner</span></label>
+    </fieldset>
+    <fieldset class="segment" id="familienstand">
+      <legend class="verborgen">Familienstand der Person im Heim</legend>
+      <label><input type="radio" name="stand" value="1" checked><span>Alleinstehend</span></label>
+      <label><input type="radio" name="stand" value="2"><span>Verheiratet</span></label>
+    </fieldset>
+    <p class="hinweis nur-fuehrung">Der Familienstand gilt für die Person, die ins Heim zieht.</p>
+  </section>
+  <section class="schritt" data-nr="2">
+    <h2 class="nur-fuehrung" tabindex="-1">Wo liegt das Heim?</h2>
     <div class="gruppe">
+      <label>Bundesland <span><select id="land"></select></span></label>
       <label>Bisher im Heim, Monate <input id="heimmonate" inputmode="numeric" value="0"></label>
-      <label>Rentenerhöhung im Jahr <span><input id="rentenplus" inputmode="decimal"> %</span></label>
     </div>
-    <p>Die bisherige Heimzeit erhöht den Zuschlag der Pflegekasse. Angefangene Monate zählen mit.</p>
-  </details>
-  <details id="haus-angaben">
-    <summary>Haus oder Wohnung</summary>
+    <p class="hinweis nur-fuehrung">Noch nicht im Heim? Dann lassen Sie die 0 stehen. Sonst zählen angefangene Monate mit, denn mit der Heimzeit steigt der Zuschlag der Pflegekasse.</p>
+  </section>
+  <section class="schritt" data-nr="3">
+    <h2 class="nur-fuehrung" tabindex="-1">Wie viel Geld ist da?</h2>
     <div class="gruppe">
-      <label>Was passiert damit? <span><select id="haus">
-        <option value="">Bitte wählen</option>
+      <label>Rente im Monat, netto <span><input id="rente" inputmode="decimal" placeholder="etwa 1.500" value="1.500"> €</span></label>
+      <label><b id="erspartes-name">Erspartes</b> <span><input id="erspartes" inputmode="decimal" placeholder="etwa 50.000" value="50.000"> €</span></label>
+    </div>
+    <p class="hinweis nur-fuehrung">Ungefähre Beträge reichen. Sie können später alles ändern.</p>
+    <p class="hinweis nicht-fuehrung" id="beispiel"></p>
+  </section>
+  <section class="schritt" data-nr="4">
+    <h2 class="nur-fuehrung" tabindex="-1">Gibt es ein Haus oder eine Wohnung?</h2>
+    <div class="gruppe">
+      <label>Haus oder Wohnung <span><select id="haus">
+        <option value="">Nein oder offen</option>
         <option value="partner">Ehepartner bleibt dort</option>
         <option value="verkauf">Verkaufen</option>
         <option value="miete">Vermieten</option>
@@ -57,7 +63,14 @@
       <label id="erloes-zeile" hidden>Erlös nach Abzug von Schulden <span><input id="erloes" inputmode="decimal"> €</span></label>
       <label id="miete-zeile" hidden>Miete im Monat nach Kosten <span><input id="miete" inputmode="decimal"> €</span></label>
     </div>
-    <p id="haus-hinweis" aria-live="polite">Ohne Auswahl rechnen wir das Haus nicht ein.</p>
+    <p class="hinweis" id="haus-hinweis" aria-live="polite"></p>
+  </section>
+  <p class="hinweis nur-druck" id="druck-angaben"></p>
+  <details id="genauer">
+    <summary>Rentenerhöhung</summary>
+    <div class="gruppe">
+      <label>Rentenerhöhung im Jahr <span><input id="rentenplus" inputmode="decimal"> %</span></label>
+    </div>
   </details>
   <details id="angebot">
     <summary>Preise von ein oder zwei Heimen</summary>
@@ -75,8 +88,17 @@
     </fieldset>
     <p>Monatsbeträge aus dem Angebot. Leere Felder rechnen mit dem Durchschnitt des Landes.</p>
   </details>
+  <div class="gruppe" id="merken-zeile">
+    <label>Angaben auf diesem Gerät merken <input type="checkbox" id="merken"></label>
+  </div>
+  <div class="nur-fuehrung" id="knoepfe">
+    <button type="submit" id="weiter">Weiter</button>
+    <button type="button" id="zurueck">Zurück</button>
+    <button type="button" id="ueberspringen">Fragen überspringen</button>
+  </div>
+  <button type="button" class="nicht-fuehrung" id="fragen-neu">Schritt für Schritt ausfüllen</button>
 </form>
-<section id="ergebnis" aria-label="Ergebnis">
+<section id="ergebnis" tabindex="-1" aria-label="Ergebnis">
   <div class="karte haupt" aria-live="polite">
     <p id="wert-titel">Eigenanteil im ersten Jahr</p>
     <p class="gross" id="wert">–</p>
@@ -121,21 +143,21 @@
 <section id="zuschuesse" aria-labelledby="zuschuss-titel">
   <h2 id="zuschuss-titel">Welche Zuschüsse gibt es?</h2>
   <div class="gruppe texte">
-    <div>
-      <h3>Wohngeld</h3>
+    <details>
+      <summary><h3>Wohngeld</h3></summary>
       <p>Auch wer dauerhaft im Heim lebt, kann Wohngeld bekommen, wenn Rente und Vermögen dafür niedrig genug sind. Den Antrag nimmt die <a href="https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/leistungen-der-pflegeversicherung/leistungen-im-ueberblick/wohngeld-fuer-bewohnerinnen-und-bewohner-von-pflegeheimen" rel="noopener">Wohngeldbehörde</a> an. Im Ergebnis oben ist es nicht enthalten.</p>
-    </div>
-    <div id="pflegewohngeld" hidden>
-      <h3>Pflegewohngeld in <span id="pflegewohngeld-land"></span></h3>
+    </details>
+    <details id="pflegewohngeld" hidden>
+      <summary><h3>Pflegewohngeld in <span id="pflegewohngeld-land"></span></h3></summary>
       <p>Das Land kann die Investitionskosten ganz oder teilweise übernehmen, wenn Einkommen und Vermögen nicht reichen. Fragen Sie im Heim oder beim Sozialamt danach. Im Ergebnis oben ist es nicht enthalten.</p>
-    </div>
+    </details>
   </div>
 </section>
 <section id="angehoerige" aria-labelledby="amt-titel">
   <h2 id="amt-titel">Müssen Angehörige zahlen?</h2>
   <div class="gruppe texte">
-    <div>
-      <h3>Kinder: nur selten</h3>
+    <details id="kinder-frage">
+      <summary><h3>Kinder: nur selten</h3></summary>
       <fieldset class="frage">
         <legend><span id="kind-frage"></span> mehr als <span id="kinder"></span> Jahreseinkommen?</legend>
         <div class="segment">
@@ -144,15 +166,15 @@
         </div>
       </fieldset>
       <p id="kind-antwort" aria-live="polite"></p>
-    </div>
-    <div>
-      <h3>Ehepartner: häufig</h3>
+    </details>
+    <details id="ehepartner">
+      <summary><h3>Ehepartner: häufig</h3></summary>
       <p>Das Sozialamt rechnet Einkommen und Vermögen beider Partner zusammen. Wie viel dem Partner zu Hause bleibt, entscheidet es im Einzelfall, auch nach der bisherigen Lebenssituation. Vom Ersparten sind <span id="paar"></span> geschützt, dazu meist ein angemessenes Haus, in dem der Partner wohnt.</p>
-    </div>
-    <div>
-      <h3>Hilfe früh beantragen</h3>
+    </details>
+    <details>
+      <summary><h3>Hilfe früh beantragen</h3></summary>
       <p>Das Sozialamt zahlt in der Regel erst ab dem Zeitpunkt, zu dem es vom Bedarf weiß.</p>
-    </div>
+    </details>
   </div>
 </section>
 <section id="mitnehmen" aria-labelledby="mitnehmen-titel">
@@ -178,7 +200,6 @@
       </ul>
       <p>Eine Gebühr für das Reservieren vor dem Einzug ist laut <a href="https://www.verbraucherzentrale.de/heimplatzsuche" rel="noopener">Verbraucherzentrale</a> nicht erlaubt.</p>
     </details>
-    <label>Angaben auf diesem Gerät merken <input type="checkbox" id="merken"></label>
     <button type="button" id="drucken">Drucken oder als PDF sichern</button>
   </div>
 </section>

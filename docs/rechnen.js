@@ -61,9 +61,13 @@ export function bisMonat(monate, heute = new Date()) {
   return new Date(heute.getFullYear(), heute.getMonth() + monate, 1);
 }
 
-// Liest deutsche Eingaben: "1.234,5", "1 234", "12,5", "1.500 €".
+// "1,500" ist fast immer als 1.500 gemeint. Statt still 1,50 zu rechnen, gilt es als ungültig.
+export const TAUSENDERKOMMA = /^[1-9]\d{0,2}(,\d{3})+$/;
+
+// Liest deutsche Eingaben: "1.234,5", "1 234", "12,5", "1.500 €", "1500 Euro".
 export function zahl(text) {
-  const t = text.trim().replace(/[\s€]/g, "");
+  const t = text.trim().replace(/\s|€|euro?$/gi, "");
+  if (TAUSENDERKOMMA.test(t)) return NaN;
   if (!/^\d{1,3}(\.\d{3})+(,\d+)?$|^\d+([.,]\d+)?$/.test(t)) return NaN;
   return Number(/^\d{1,3}(\.\d{3})+(,|$)/.test(t) ? t.replace(/\./g, "").replace(",", ".") : t.replace(",", "."));
 }
