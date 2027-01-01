@@ -10,7 +10,7 @@
    "status": "frei"
   },
   "stand": "2026-07",
-  "abgerufen": "2026-12-22",
+  "abgerufen": "2027-01-01",
   "rhythmus": "halbjährlich, Januar und Juli",
   "hoechstalterMonate": 12
  },
@@ -55,7 +55,7 @@
    "status": "frei"
   },
   "stand": "2026-12",
-  "abgerufen": "2026-12-22",
+  "abgerufen": "2027-01-01",
   "rhythmus": "bei Gesetzesänderung",
   "hoechstalterMonate": 12
  },
@@ -70,7 +70,7 @@
    "status": "frei"
   },
   "stand": "2026-12",
-  "abgerufen": "2026-12-22",
+  "abgerufen": "2027-01-01",
   "rhythmus": "bei Gesetzesänderung",
   "hoechstalterMonate": 12
  },
@@ -85,9 +85,24 @@
    "status": "frei"
   },
   "stand": "2026",
-  "abgerufen": "2026-12-22",
+  "abgerufen": "2027-01-01",
   "rhythmus": "jährlich zum Januar",
   "hoechstalterMonate": 12
+ },
+ {
+  "id": "regelbedarf-2027",
+  "name": "Haushaltsbegleitgesetz 2027 (Drucksache 688/26): Regelbedarf bleibt bis Juni 2028",
+  "url": "https://dserver.bundestag.de/brd/2026/0688-26.pdf",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Amtliches Werk, § 5 UrhG",
+   "url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2027-01-01",
+  "rhythmus": "einmalig",
+  "hoechstalterMonate": 18
  },
  {
   "id": "schonvermoegen",
@@ -100,7 +115,7 @@
    "status": "frei"
   },
   "stand": "2026-12",
-  "abgerufen": "2026-12-22",
+  "abgerufen": "2027-01-01",
   "rhythmus": "bei Gesetzesänderung",
   "hoechstalterMonate": 12
  },
@@ -115,7 +130,7 @@
    "status": "frei"
   },
   "stand": "2026-12",
-  "abgerufen": "2026-12-22",
+  "abgerufen": "2027-01-01",
   "rhythmus": "bei Gesetzesänderung",
   "hoechstalterMonate": 12
  },
@@ -205,7 +220,7 @@
    "status": "frei"
   },
   "stand": "2026-12",
-  "abgerufen": "2026-12-22",
+  "abgerufen": "2027-01-01",
   "rhythmus": "einmalig",
   "hoechstalterMonate": 12
  },
